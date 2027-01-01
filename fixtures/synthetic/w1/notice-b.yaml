@@ -1,0 +1,18 @@
+# Synthetic hand-authored contract fixture. No extraction or acquisition engine.
+version: 1
+id: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+sourceId: demo-source
+sourceType: manual
+entryId: notice-b
+url: https://example.org/news/robot
+retrieved: "2026-12-29T09:15:00Z"
+published: "2026-12-28T12:00:00Z"
+locale: tr
+mediaType: text/plain
+text: 🤖 Işık Çarkı Robotik Atölyesi / Light Wheel Robotics Workshop. Kurgusal Çığ Laboratuvarı. Robotik. 2027-02-15. Takım gerekmiyor. Planlandı. https://example.org/news/robot PRIVATE-SENTINEL
+digest: 4f5178446b252a2e2bdb09caf01589393983b2f4e981f5542e419e9459ec57c2
+provenance: intentional
+assertions:
+  acquisition: false
+  publicPermission: true
+diagnostics: []

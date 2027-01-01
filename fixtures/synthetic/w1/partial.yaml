@@ -1,0 +1,79 @@
+# Synthetic hand-authored contract fixture. No extraction or acquisition engine.
+version: 1
+id: demo-rules
+revision: 1
+captures:
+  - id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+    sourceId: demo-source
+    digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+review: pending
+claims:
+  - id: fee
+    field: /fee
+    value:
+      free: true
+    method: human
+    verification: unverified
+    evidence:
+      id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+      sourceId: demo-source
+      digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+      start: 0
+      end: 8
+      quote: Ücretsiz
+  - id: allow
+    field: /eligibility/education
+    value:
+      - high-school
+    method: human
+    verification: unverified
+    evidence:
+      id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+      sourceId: demo-source
+      digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+      start: 10
+      end: 38
+      quote: Lise öğrencileri katılabilir
+  - id: exclude
+    field: /eligibility/excludedEducation
+    value:
+      - university
+    method: human
+    verification: unverified
+    evidence:
+      id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+      sourceId: demo-source
+      digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+      start: 40
+      end: 72
+      quote: Üniversite öğrencileri katılamaz
+  - id: time
+    field: /start
+    value:
+      precision: instant
+      value: "2027-03-14T10:00:00+03:00"
+      zone: Europe/Istanbul
+    method: human
+    verification: unverified
+    evidence:
+      id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+      sourceId: demo-source
+      digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+      start: 101
+      end: 126
+      quote: "2027-03-14T10:00:00+03:00"
+uncertain:
+  - /eligibility/minAge
+missing:
+  - /original/title
+  - /translations/0/title
+  - /organizer/name
+  - /categories
+  - /team/required
+  - /official
+  - /status
+notApplicable: []
+diagnostics:
+  - ambiguous-age
+conflicts: []
+relationships: []

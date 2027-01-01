@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "items": [
+    {
+      "id": "demo-wheel",
+      "revision": 2,
+      "title": {
+        "tr": "Işık Çarkı Robotik Atölyesi",
+        "en": "Light Wheel Robotics Workshop"
+      },
+      "day": "2027-02-14",
+      "organizer": "Kurgusal Çığ Laboratuvarı",
+      "categories": ["robotics"],
+      "status": "scheduled",
+      "teamRequired": false,
+      "notApplicable": ["/team/min"],
+      "unknown": ["/deadline", "/fee", "/eligibility", "/location"],
+      "source": {
+        "id": "demo-source",
+        "url": "https://example.org/news/robot"
+      },
+      "review": {
+        "state": "approved",
+        "at": "2026-12-29T10:00:00Z"
+      }
+    }
+  ]
+}

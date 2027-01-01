@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/capture-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "sourceId": {"$ref": "opportunity-v1.json#/properties/id"},
+    "digest": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "sourceType": {"enum": ["manual", "rss-fixture"]},
+    "entryId": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"},
+    "url": {"$ref": "opportunity-v1.json#/properties/official"},
+    "retrieved": {"$ref": "opportunity-v1.json#/properties/review/properties/at"},
+    "published": {"$ref": "opportunity-v1.json#/properties/review/properties/at"},
+    "locale": {"$ref": "opportunity-v1.json#/properties/original/properties/locale"},
+    "mediaType": {"const": "text/plain"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "provenance": {"enum": ["intentional", "offline-fixture"]},
+    "assertions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"acquisition": {"type": "boolean"}, "publicPermission": {"type": "boolean"}},
+      "required": ["acquisition", "publicPermission"]
+    },
+    "diagnostics": {"type": "array", "items": {"enum": ["missing-locale", "missing-publication"]}, "minItems": 0, "maxItems": 2, "uniqueItems": true}
+  },
+  "required": ["version", "id", "sourceId", "digest", "sourceType", "url", "retrieved", "mediaType", "text", "provenance", "assertions", "diagnostics"]
+}

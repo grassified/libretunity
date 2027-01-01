@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/discover-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "synthetic": {"const": true},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^demo-[a-z0-9-]+$"},
+          "revision": {"$ref": "opportunity-v1.json#/properties/revision"},
+          "title": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tr": {"$ref": "opportunity-v1.json#/properties/original/properties/title"},
+              "en": {"$ref": "opportunity-v1.json#/properties/original/properties/title"}
+            },
+            "required": ["tr", "en"]
+          },
+          "day": {"type": "string", "minLength": 1, "maxLength": 10, "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "organizer": {"$ref": "opportunity-v1.json#/properties/organizer/properties/name"},
+          "categories": {"const": ["robotics"]},
+          "status": {"const": "scheduled"},
+          "teamRequired": {"const": false},
+          "notApplicable": {"const": ["/team/min"]},
+          "unknown": {"const": ["/deadline", "/fee", "/eligibility", "/location"]},
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"id": {"const": "demo-source"}, "url": {"const": "https://example.org/news/robot"}},
+            "required": ["id", "url"]
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"state": {"const": "approved"}, "at": {"$ref": "opportunity-v1.json#/properties/review/properties/at"}},
+            "required": ["state", "at"]
+          }
+        },
+        "required": ["id", "revision", "title", "day", "organizer", "categories", "status", "teamRequired", "notApplicable", "unknown", "source", "review"]
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    }
+  },
+  "required": ["version", "synthetic", "items"]
+}

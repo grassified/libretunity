@@ -1,0 +1,47 @@
+version: 1
+id: demo-wheel
+revision: 2
+original:
+  locale: tr
+  title: Işık Çarkı Robotik Atölyesi
+translations:
+  - locale: en
+    title: Light Wheel Robotics Workshop
+organizer:
+  name: Kurgusal Çığ Laboratuvarı
+categories:
+  - robotics
+start:
+  precision: day
+  value: 2027-02-14
+team:
+  required: false
+official: https://example.org/news/robot
+status: scheduled
+review:
+  state: approved
+  at: 2026-12-29T10:00:00Z
+notApplicable:
+  - /team/min
+evidence:
+  - id: ev-workshop
+    source: demo-source
+    url: https://example.org/news/robot
+    retrieved: 2026-12-29T09:00:00Z
+    fields:
+      - /original
+      - /organizer
+      - /categories
+      - /start
+      - /team
+      - /official
+      - /status
+    locator: Synthetic workshop notice
+    basis: human
+history:
+  - revision: 1
+    at: 2026-12-29T09:00:00Z
+    action: create
+  - revision: 2
+    at: 2026-12-29T10:00:00Z
+    action: approve

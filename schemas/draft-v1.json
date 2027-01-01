@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/draft-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "id": {"$ref": "opportunity-v1.json#/properties/id"},
+    "revision": {"$ref": "opportunity-v1.json#/properties/revision"},
+    "previousDigest": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+          "sourceId": {"$ref": "opportunity-v1.json#/properties/id"},
+          "digest": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+        },
+        "required": ["id", "sourceId", "digest"]
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}, "minItems": 0, "maxItems": 48, "uniqueItems": true},
+    "missing": {"type": "array", "items": {"$ref": "#/$defs/field"}, "minItems": 0, "maxItems": 21, "uniqueItems": true},
+    "uncertain": {"type": "array", "items": {"$ref": "#/$defs/field"}, "minItems": 0, "maxItems": 21, "uniqueItems": true},
+    "notApplicable": {"type": "array", "items": {"$ref": "#/$defs/field"}, "minItems": 0, "maxItems": 21, "uniqueItems": true},
+    "review": {"const": "pending"},
+    "diagnostics": {
+      "type": "array",
+      "items": {"enum": ["ambiguous-age", "ambiguous-date", "unsupported-rule"]},
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {"$ref": "#/$defs/field"},
+          "claims": {"type": "array", "items": {"$ref": "opportunity-v1.json#/properties/id"}, "minItems": 2, "maxItems": 48, "uniqueItems": true},
+          "state": {"const": "unresolved"}
+        },
+        "required": ["field", "claims", "state"]
+      },
+      "minItems": 0,
+      "maxItems": 21,
+      "uniqueItems": true
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "left": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+          "right": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+          "kind": {"enum": ["possible-duplicate", "recurring", "correction", "postponement", "cancellation"]},
+          "claims": {"type": "array", "items": {"$ref": "opportunity-v1.json#/properties/id"}, "minItems": 2, "maxItems": 48, "uniqueItems": true}
+        },
+        "required": ["left", "right", "kind", "claims"]
+      },
+      "minItems": 0,
+      "maxItems": 28,
+      "uniqueItems": true
+    }
+  },
+  "required": ["version", "id", "revision", "captures", "claims", "missing", "uncertain", "notApplicable", "review", "diagnostics", "conflicts", "relationships"],
+  "$defs": {
+    "field": {
+      "enum": ["/original/title", "/translations/0/title", "/organizer/name", "/categories", "/start", "/end", "/deadline", "/location", "/venue", "/format", "/eligibility/education", "/eligibility/excludedEducation", "/eligibility/minAge", "/eligibility/maxAge", "/team/required", "/team/min", "/team/max", "/fee", "/official", "/registration", "/status"]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "opportunity-v1.json#/properties/id"},
+        "method": {"enum": ["rule", "human", "markup"]},
+        "verification": {"const": "unverified"},
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+            "sourceId": {"$ref": "opportunity-v1.json#/properties/id"},
+            "digest": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+            "start": {"type": "integer", "minimum": 0, "maximum": 3999},
+            "end": {"type": "integer", "minimum": 1, "maximum": 4000},
+            "quote": {"type": "string", "minLength": 1, "maxLength": 1024}
+          },
+          "required": ["id", "sourceId", "digest", "start", "end", "quote"]
+        },
+        "field": {
+          "enum": ["/original/title", "/translations/0/title", "/organizer/name", "/categories", "/start", "/end", "/deadline", "/location", "/venue", "/format", "/eligibility/education", "/eligibility/excludedEducation", "/eligibility/minAge", "/eligibility/maxAge", "/team/required", "/team/min", "/team/max", "/fee", "/official", "/registration", "/status"]
+        },
+        "value": true
+      },
+      "required": ["id", "method", "verification", "evidence", "field", "value"],
+      "allOf": [{"if": {"properties": {"field": {"const": "/original/title"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/original/properties/title"}}}}, {"if": {"properties": {"field": {"const": "/translations/0/title"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/original/properties/title"}}}}, {"if": {"properties": {"field": {"const": "/organizer/name"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/organizer/properties/name"}}}}, {"if": {"properties": {"field": {"const": "/categories"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/categories"}}}}, {"if": {"properties": {"field": {"const": "/start"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/start"}}}}, {"if": {"properties": {"field": {"const": "/end"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/end"}}}}, {"if": {"properties": {"field": {"const": "/deadline"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/deadline"}}}}, {"if": {"properties": {"field": {"const": "/location"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/location"}}}}, {"if": {"properties": {"field": {"const": "/venue"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/venue"}}}}, {"if": {"properties": {"field": {"const": "/format"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/format"}}}}, {"if": {"properties": {"field": {"const": "/eligibility/education"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/eligibility/properties/education"}}}}, {"if": {"properties": {"field": {"const": "/eligibility/excludedEducation"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/eligibility/properties/excludedEducation"}}}}, {"if": {"properties": {"field": {"const": "/eligibility/minAge"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/eligibility/properties/minAge"}}}}, {"if": {"properties": {"field": {"const": "/eligibility/maxAge"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/eligibility/properties/maxAge"}}}}, {"if": {"properties": {"field": {"const": "/team/required"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/team/properties/required"}}}}, {"if": {"properties": {"field": {"const": "/team/min"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/team/properties/min"}}}}, {"if": {"properties": {"field": {"const": "/team/max"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/team/properties/max"}}}}, {"if": {"properties": {"field": {"const": "/fee"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/fee"}}}}, {"if": {"properties": {"field": {"const": "/official"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/official"}}}}, {"if": {"properties": {"field": {"const": "/registration"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/registration"}}}}, {"if": {"properties": {"field": {"const": "/status"}}}, "then": {"properties": {"value": {"$ref": "opportunity-v1.json#/properties/status"}}}}]
+    }
+  }
+}

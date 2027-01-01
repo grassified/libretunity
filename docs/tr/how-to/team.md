@@ -1,22 +1,41 @@
-# Ekip için ilk gün
+# W1 · Dört bağımsız görev
 
-[Kurulumu](setup.md) tamamla, [öğrenci turunu](../tutorials/student.md) dene. Kurgusal kaydın kaynağını ve bilinmeyen bir bilgiyi ekip arkadaşına göster. Sonra görev sınırını ve ayırabileceğin süreyi doğrula. Bu plan sonraki aşama için hazırlıktır. Uygulama yetkisi vermez.
+[Kurulumu](setup.md) ve [öğrenci turunu](../tutorials/student.md) tamamla. Kapsamı ve uygunluğunu özel olarak doğrula. Ayrı yetki verildikten sonra her kısa dalı onaylı W1.0 noktasından aç. [Sözleşmeler](../reference/contracts.md) ve [kurgusal örnekler](../../../fixtures/synthetic/w1/) ortak. Aşağıdaki odaklı komutlar bugün sınırları sınar. Diğer kabul adımları gelecekteki işlerdir.
 
-| Paket             | İlk iş ve kabul ölçütü                                                                                                                                                                                                                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A · kaynak        | [Kapalı tanımı](../../../fixtures/synthetic/source.yaml) ve B ile `Acquire` → `Capture` sınırını incele. Sonraki görev çevrimdışı RSS örneği. Geçerli, boş, bozuk ve yinelenen girdi. Yayın zamanını son başvuru sayma. Hakları D ile özel olarak denetle.                                                                             |
-| B · veri          | [Türler](../../../src/domain/contracts.ts) için D ile anlaş. [Doğrulama](../../../src/verification/) sende. `Extract` ile metni ve RSS’yi aynı özel `Draft` biçimine taşıma planı hazırla. Olumsuz koşul, kanıt konumu, yinelenen kayıt önerisi, çelişkide tarihi saklama ve yeni onay testi. `MatchResult` nedenlerini C ile belirle. |
-| C · deneyim       | [Arayüz](../../../src/ui/), [sayfalar](../../../src/pages/), [dizin](../../../src/discovery/) ve [tema](../../../config/libre.yaml). İki dilde 17 ilçe, kategori, tarih, boş sonuç, eski ve iptal edilmiş kayıt durumlarını planla. 320 px, klavye, iki tema ve betiksiz akışı dene.                                                   |
-| D · bütünleştirme | Ortak sözleşmeler, doğrulama kapıları, [yayın](../../../src/publishing/), JSON yolu, kök ayarlar, belgeler, güvenlik, CI ve [testler](../../../tests/). Önce ortak örnek ve hak sınırını belirle. Özel alan sızıntısı, onaysız kayıt, bozuk çıktı, bağımsız okuyucu ve geri dönüş deneyi iste.                                         |
+Ortak değişiklik için D’ye ve etkilenen her sahibine başarısız örneği, yolu, eski ve yeni yapıları, okuyucu etkisini, geçişi ve geri dönüşü ilet. Düzenlemeden önce birlikte anlaşın. D türleri, şemaları, testleri ve örnekleri tek değişiklikte koordine eder. Önce A ile B’yi, sonra B ile D’yi ve son olarak D ile C’yi bütünleştir. Dördü de örneklerle başlayabilir.
 
-Birlikte [sözleşmeleri](../reference/contracts.md) gözden geçir. İlk değişikliği tek soruna ayır, `npm test` ile başla ve `npm run verify` ile bitir. [Katkı](../../../CONTRIBUTING.md) ve [AI kaydı](../../../AI-USAGE.md) kurallarını uygula. Neyi değiştirdiğini, nedenini, bir hata örneğini ve doğrulamadığın kısmı kendi sözlerinle anlat.
+Her devirde dal, sürüm, sahip olunan yollar, girdi → çıktı, hata örneği, odaklı sonuçlar, `npm run verify` sonuçları, TR/EN etkisi, denenmeyenler, yapay zekâ kullanımı ve geri dönüş yer alsın. [Katkı](../../../CONTRIBUTING.md) ve [beyan](../../../AI-USAGE.md) kurallarına uy. Bağımsız inceleme ve başarılı CI iste. Gerçek kayıt, uzak işlem, yayın veya kendiliğinden editörlük yetkisi yok.
 
-3 Ocak 2027 özellik dondurma hedefi. 4–15 Ocak sınav dönemi korunur. Önce canlı kaynak, PDF, OCR ve ek entegrasyonları ertele. Çevrimdışı akış, insan onayı, iki dil, erişilebilirlik, güvenli çıktı veya iki bağımsız düzenleyici ve iki kategoriden beş izinli kayıt eksikse yalnızca prototip olarak değerlendir. 16–17 Ocak incelemesi uygunluk ve izinlere bağlıdır.
+Tam klonda aşağıdaki komutla ortak başlangıç commit’ini bul. Tek bir SHA çıktığını doğrula ve birleşen W1.0 PR ile karşılaştır. Ana dal ilerlese de görev dalını bu SHA üzerinden aç.
 
-## W1 · Yetki sonrası tek çevrimdışı kayıt
+```sh
+git log origin/main --first-parent --merges --format=%H --fixed-strings --grep="feat: establish W1 shared data contracts"
+```
 
-1. D ortak sözleşmeleri koordine eder. A ve B Capture kaynağı, zamanı, metin sınırları ve tekrar kimliğinde anlaşır. B ve D Draft kanıt konumlarını, çelişki durumlarını ve onayın hangi içeriğe bağlanacağını belirler. C ve D açık alanları, sürümü ve bilinmeyen değerleri sabitler. D ve B önce `fixtures/synthetic/` içinde aynı kaynağı ve atölyeyi anlatan iki kurgusal metin belirler. Etkinlik günleri çelişir, takımın gerekmediği açıktır, son başvuru yoktur. Beklenen özel iddiaları, incelenmiş YAML ve açık JSON çıktısını ayrı sabitle. [Öneri komutu](../../../scripts/draft.ts) bugün yalnızca öneriyi okuyup yeniden yazar. Mevcut demoyu ve okuyucusunu koru.
-2. A önerilen `src/acquisition/` bağdaştırıcısını üstlenir. Bilerek paylaşılan metin ve dışarıdan verilen edinim zamanıyla başla. `Acquire` ağ veya kullanıcının verdiği dosya adı olmadan çalışsın. Bilinen kaynak, geçerli UTF-8, en çok 64 KiB girdi ve 4000 karakter iste. Boş, geçersiz, yinelenen ve büyük girdiyi dene. Önce RSS’yi ertele. Kalırsa denetimli çevrimdışı örneği DTD, dış varlık veya uzak başvuru olmadan işle.
-3. B, `src/extraction/` içinde `Extract` işlevini yazar. Alan yolları ve kanıt konumlarıyla özel iddialar döndür. Olumsuzluğu koru, olası yinelenmeleri işaretle ve çelişkili günleri sakla. D ile iddia kimliği, kanıt ve çözüm için sürümlü özel taslak şeması, ardından onaylı kayıtlar için ayrı anlamsal doğrulayıcı tanımla. Eksik, yanlış, uygulanamaz ve tartışmalı değerleri ayrı dene. Eşleştirmeyi ertele.
-4. D inceleme sınırını, kalıcılığı ve JSON yolunu üstlenir. Editör yetkisini ve hakları bağımsız doğrula, kimlik, sürüm ve içerik özetine bağlı açık karar iste, temizlenmiş YAML yazmadan yeniden doğrula. Karar günlüğünü özel tut. Kişinin kendi yetki beyanını, eski sürüme dayalı değişikliği, çözülmemiş çelişkiyi ve kararın yeniden kullanımını reddet. Yalnız onaylı sürümlerden derle. Düzeltme, geri çekme, derleme hatası ve özel işaretin sızmadığını dene. Açık biçim değişirse sürümle ve bağımsız okuyucuyla dene.
-5. C bütünleştirme öncesi kararlaştırılan açık örneği iki dilde kullanır. İnceleme metinlerini açık sayfalardan uzak tut. Çözülen günü, bilinmeyen son başvuruyu, kaynağı ve durumu özel iddiaları göstermeden sun. Klavye ve betiksiz liste → ayrıntı → dil değiştirme akışını, iki paleti ve 320 px genişliği dene. Yeni süzgeçleri ertele. D yalnızca örnek beklenen sayfaları ve JSON çıktısını üretince bütünleştirir. Yetki veya haklar kesinleşmezse açıkça işaretli kurgusal denemede dur.
+## W1-A · Edinim
+
+`w1/capture` dalını kullan, `src/acquisition/` ve `tests/acquisition.test.ts` oluştur. `node --test --test-isolation=none tests/w1-a.test.ts` çalıştır. D’nin kapalı [kaynağı](../../../fixtures/synthetic/source.yaml) ve B’nin edinim sözleşmesiyle `Acquire` işlevini yaz. `intake-a.yaml` ve `intake-b.yaml` baytlarıyla başla. İlgili girdi kimliği ve zamanları `notice-a.yaml` ve `notice-b.yaml` dosyalarından dışarıdan ver. Doğrulanan kayıtları `readCapture` ile bu beklenen çıktılarla karşılaştır.
+
+Yalnızca bilerek verilen UTF-8 girdiyi kabul et. Bilinmeyen kaynağı, eksik bağlantıyı, boş veya geçersiz baytları, 64 KiB ya da 4000 kod noktasını aşan girdiyi reddet. Tekrarı ve değişen girdiyi sına. Gönderilen dosya yolu, URL’den alma, son başvuru tahmini, onay veya uygunluk kararı yok. Önce isteğe bağlı çevrimdışı RSS’yi ertele. Kalırsa DTD, dış varlık ve uzak başvuruları reddet.
+
+## W1-B · Çıkarım ve uzlaştırma
+
+`w1/extraction` dalını kullan, `src/extraction/`, `src/verification/rules.ts` ve `tests/extraction.test.ts` oluştur. `node --test --test-isolation=none tests/w1-b.test.ts` çalıştır. A’nın iki duyuru örneğiyle `Extract` ve `Reconcile` işlevlerini yaz. D için `readDraft` ile `pending.yaml` anlamını karşıla. Hariç tutma ve belirsiz yaş için `rules.yaml` → `partial.yaml` kullan.
+
+Birebir Unicode konumlarını, olumsuzluğu, bilinmeyen ücret ile ücretsiz ayrımını, tekrarlanan etkinlikleri, olası yinelenmeleri ve iki tartışmalı günü sına. İncelemeye kadar günü gösterme. Kanıt değişirse yeniden onay gereksin. Otomatik birleştirme, yayın, eşleştirme veya dış çıkarım yok.
+
+## W1-C · Keşif
+
+`w1/discovery` dalını kullan. D’nin JSON yolu dışında `src/pages/`, `src/ui/`, `src/discovery/`, `config/libre.yaml` ve yeni `tests/discovery.test.ts` sende. `node --test --test-isolation=none tests/w1-c.test.ts` çalıştır. Derlemede yalnızca D’nin `discover.json` çıktısını `readDiscover` ile al. İki dilde `index` kullan. 14 Şubat atölyesini çevrilmiş başlık, kaynak, durum ve bilinmeyen son başvuruyla göster.
+
+Boş sonucu, klavyeyi, 320 pikseli, iki temayı ve betiksiz liste → ayrıntı → dil geçişini sına. [Clear Voice](../reference/design.md) kimliğini koru. Taslakları, önerileri ve kanıtı istemciden uzak tut. Bu dilimde yeniden tasarım veya yeni süzgeç yok.
+
+## W1-D · Doğrulama ve yayın
+
+`w1/verification-publishing` dalını kullan. `src/domain/`, `schemas/`, `fixtures/synthetic/`, `src/io/`, `src/verification/synthetic.ts` dahil doğrulama kapıları, `scripts/draft.ts`, `src/publishing/`, `src/pages/demo/catalog-v1.json.ts`, derleme, CI, güvenlik ve bütünleştirme testleri sende. `node --test --test-isolation=none tests/w1-d.test.ts` çalıştır. B’nin bekleyen örneğini güvenilen yerel inceleme eylemine bağla. Kurgusal `resolution.json` kararını `canonical.yaml` ve C’nin `discover.json` çıktısıyla karşılaştır. Eski okuyucuyu koru.
+
+Eski sürüme yazmayı, düzeltmeyi, geri çekmeyi, tekrar kullanımı, özel işaretleri, bağımsız okumayı, başarısız derlemeyi ve kurtarmayı sına. Kararları özel tut. YAML veya test örneğinden yetki verme. Gerçek yayın için ayrı insan yetkisi ve haklar gerekir. Canlı doğrulama hizmeti veya dağıtım yok.
+
+## Takvim
+
+3 Ocak 2027 özellik dondurma hedefidir. 4–15 Ocak sınav dönemini koru. Önce canlı kaynakları, PDF, OCR ve ek bütünleştirmeleri ertele. Çevrimdışı akış, insan incelemesi, iki dil, erişilebilirlik, güvenli çıktılar veya iki bağımsız düzenleyici ve iki kategoriden beş izinli kayıt eksikse prototip etiketini koru. 16–17 Ocak incelemesi uygunluk ve izinlere bağlıdır.

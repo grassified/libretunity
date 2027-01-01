@@ -1,0 +1,168 @@
+# Synthetic hand-authored contract fixture. No extraction or acquisition engine.
+version: 1
+id: demo-wheel
+revision: 1
+captures:
+  - id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+    sourceId: demo-source
+    digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+  - id: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+    sourceId: demo-source
+    digest: 4f5178446b252a2e2bdb09caf01589393983b2f4e981f5542e419e9459ec57c2
+review: pending
+claims:
+  - id: title-tr
+    field: /original/title
+    value: Işık Çarkı Robotik Atölyesi
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 2
+      end: 29
+      quote: Işık Çarkı Robotik Atölyesi
+  - id: title-en
+    field: /translations/0/title
+    value: Light Wheel Robotics Workshop
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 32
+      end: 61
+      quote: Light Wheel Robotics Workshop
+  - id: organizer
+    field: /organizer/name
+    value: Kurgusal Çığ Laboratuvarı
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 63
+      end: 88
+      quote: Kurgusal Çığ Laboratuvarı
+  - id: category
+    field: /categories
+    value:
+      - robotics
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 90
+      end: 98
+      quote: Robotik.
+  - id: day-a
+    field: /start
+    value:
+      precision: day
+      value: "2027-02-14"
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 99
+      end: 109
+      quote: "2027-02-14"
+  - id: team
+    field: /team/required
+    value: false
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 111
+      end: 127
+      quote: Takım gerekmiyor
+  - id: link
+    field: /official
+    value: https://example.org/news/robot
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 140
+      end: 170
+      quote: https://example.org/news/robot
+  - id: status
+    field: /status
+    value: scheduled
+    method: human
+    verification: unverified
+    evidence:
+      id: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+      sourceId: demo-source
+      digest: 532892f093a46cf76ec3d3b696aa6f37e042d94aa7c6730d350291418a254b94
+      start: 129
+      end: 138
+      quote: Planlandı
+  - id: other-title
+    field: /original/title
+    value: Işık Çarkı Robotik Atölyesi
+    method: human
+    verification: unverified
+    evidence:
+      id: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+      sourceId: demo-source
+      digest: 4f5178446b252a2e2bdb09caf01589393983b2f4e981f5542e419e9459ec57c2
+      start: 2
+      end: 29
+      quote: Işık Çarkı Robotik Atölyesi
+  - id: day-b
+    field: /start
+    value:
+      precision: day
+      value: "2027-02-15"
+    method: human
+    verification: unverified
+    evidence:
+      id: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+      sourceId: demo-source
+      digest: 4f5178446b252a2e2bdb09caf01589393983b2f4e981f5542e419e9459ec57c2
+      start: 99
+      end: 109
+      quote: "2027-02-15"
+  - id: other-team
+    field: /team/required
+    value: false
+    method: human
+    verification: unverified
+    evidence:
+      id: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+      sourceId: demo-source
+      digest: 4f5178446b252a2e2bdb09caf01589393983b2f4e981f5542e419e9459ec57c2
+      start: 111
+      end: 127
+      quote: Takım gerekmiyor
+missing: []
+uncertain: []
+notApplicable:
+  - /team/min
+diagnostics: []
+conflicts:
+  - field: /start
+    claims:
+      - day-a
+      - day-b
+    state: unresolved
+relationships:
+  - left: ac819db5cbfd63500523b28eef7ed23fa4b2a8e54124cd62f67e26dba517aa8d
+    right: bcb244c4591cb364e9442554dbf0c4ac4870dbcf3bc6b7a49e6979f8b62d92fa
+    kind: possible-duplicate
+    claims:
+      - title-tr
+      - other-title
