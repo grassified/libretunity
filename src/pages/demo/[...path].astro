@@ -1,6 +1,6 @@
 ---
 import { locales, type Locale } from "../../domain/contracts.ts";
-import { items, type Item } from "../../publishing/demo.ts";
+import { discover, type DiscoverItem } from "../../discovery/catalog.ts";
 import { index } from "../../discovery/index.ts";
 import { messages } from "../../ui/messages.ts";
 import Shell from "../../ui/Shell.astro";
@@ -9,7 +9,7 @@ import Icon from "../../ui/Icon.astro";
 export function getStaticPaths() {
   return locales.flatMap((locale) => [
     { params: { path: locale }, props: { locale } },
-    ...items.map((item) => ({
+    ...index(discover.items, locale).map((item) => ({
       params: { path: locale + "/" + item.id },
       props: { locale, item },
     })),
@@ -17,13 +17,13 @@ export function getStaticPaths() {
 }
 interface Props {
   locale: Locale;
-  item?: Item;
+  item?: DiscoverItem;
 }
 const { locale, item } = Astro.props;
 const m = messages[locale];
 const base = import.meta.env.BASE_URL;
 const home = base + "demo/" + locale + "/";
-const rows = item ? [item] : index(items, locale);
+const rows = item ? [item] : index(discover.items, locale);
 const date = (day: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
     new Date(day),
@@ -131,6 +131,13 @@ const date = (day: string, options: Intl.DateTimeFormatOptions) =>
                 </time>
                 {item && <small>{m.time}</small>}
               </dd>
+            </div>
+            <div>
+              <dt>
+                <Icon name="info" />
+                {m.status}
+              </dt>
+              <dd>{m.scheduled}</dd>
             </div>
             <div>
               <dt>
