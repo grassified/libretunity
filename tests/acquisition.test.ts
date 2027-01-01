@@ -1,3 +1,4 @@
+import { prepareWorkshop } from "../src/publishing/workshop.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { acquire } from "../src/acquisition/index.ts";
@@ -133,4 +134,20 @@ test("acquire: 4000 code point and 64 KiB limits", () => {
   };
   assert.equal(acquire({ ...base, bytes: padded(65536) }).length, 1);
   assert.throws(() => acquire({ ...base, bytes: padded(65537) }), /64 KiB/);
+});
+
+test("the workshop rejects a well-formed unregistered source", () => {
+  const entry = {
+    bytes: Buffer.from(sample("intake-a.yaml")),
+    entryId: "notice-a",
+    retrieved: "2026-12-29T09:00:00Z",
+  };
+  assert.throws(
+    () =>
+      prepareWorkshop("other-source", [
+        entry,
+        { ...entry, entryId: "notice-b" },
+      ]),
+    /Invalid workshop input/,
+  );
 });
