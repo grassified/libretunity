@@ -19,9 +19,11 @@ git diff --check
 
 ### Ana dal
 
-[Etkin kuralları](https://github.com/grassified/libretunity/rules) kontrol et. Hedeflenen iki kural kümesinde yalnızca kurucu PR üzerinden birleştirir. Bütünlük kuralları kurucu için de geçerlidir. `validate` başarılı olmalı, geçerli bir bağımsız onay alınmalı ve görüşmeler çözülmeli. Yeni incelenebilir commit eski onayı düşürür. Zorla gönderme ve ana dalı silme yasaktır. Kurucunun kendi PR’ı da başka yetkili bir kişiyi bekler.
+[Ana dal kurallarına](https://github.com/grassified/libretunity/rules) göre yalnızca kurucu PR üzerinden birleştirebilir. Herkes için dal güncel olmalı, `validate` başarılı olmalı ve inceleme görüşmeleri çözülmelidir. Ana dala doğrudan veya zorla gönderme ve dalı silme yasaktır.
 
-Ret durumunda hedef dalı, CI kayıtlarını ve açık görüşmeleri denetle. Görev dalını düzelt ve yeniden inceleme iste. Kuralı aşma. Koruma doğrulanana kadar açık depoda çatal ve PR kullan.
+İnceleme kuralı bir onay ister. Yeni incelenebilir commit önceki onayı düşürür. GitHub istisnayı PR’ı birleştiren hesaba göre uygular. Kurucu kendi PR’ını başka birinin onayı olmadan birleştirebilir. Teknik olarak aynı istisnayı başkasının PR’ında da kullanabilir. Proje kuralı gereği kurucu katkı sahiplerinin değişikliklerini birleştirmeden önce incelemelidir. Bu istisna bütünlük denetimlerini kaldırmaz.
+
+Ret durumunda hedef dalı, CI kayıtlarını ve açık görüşmeleri denetle. Görev dalını düzelt ve yeniden inceleme iste. Yazma erişimin yoksa çatal ve PR kullan.
 
 ## English
 
@@ -42,6 +44,8 @@ git diff --check
 
 ### Main branch
 
-Check the [active rules](https://github.com/grassified/libretunity/rules). Under the two intended rulesets only the founder merges via PR. Integrity rules apply to the founder too. Require passing `validate`, one valid independent approval and resolved conversations. New reviewable commits dismiss stale approval. Force pushes and main deletion are prohibited. A founder PR also waits for another eligible reviewer.
+Under the [main branch rules](https://github.com/grassified/libretunity/rules), only the founder can merge, and only through a PR. Everyone must keep the branch up to date, pass `validate` and resolve review conversations. Direct pushes, force pushes and deletion of main are blocked.
 
-On rejection check the target branch, CI logs and outstanding reviews. Fix your task branch and request fresh review. Never bypass a rejection. Use forks and PRs on a public repository until protection is verified.
+The review rule requires one approval. New reviewable commits dismiss stale approvals. GitHub applies the exception to the account performing the merge. The founder can merge their own PR without another person’s approval. The same exception technically applies when the founder merges someone else’s PR. Project policy requires the founder to review contributors’ changes before merging. The exception never waives integrity checks.
+
+On rejection check the target branch, CI logs and outstanding reviews. Fix your task branch and request fresh review. Without write access use a fork and PR.
