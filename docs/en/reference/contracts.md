@@ -40,6 +40,8 @@ The ID is lowercase SHA-256 of UTF-8 `JSON.stringify([sourceId,sourceType,entryI
 
 Omit unknown optional fields. List absent critical fields in `missing` and unreliable ones in `uncertain`. Keep explicit false as a value and list inapplicable paths in `notApplicable`. Different values for one field require every claim ID in an unresolved conflict. Relationship suggestions cite both notices. Never merge by title, time or input order. A reviewer separately selects one competing claim per conflict with a reason. Keep alternatives and decisions private. For corrections increment the revision and bind `previousDigest` to the prior context with `checkRevision`.
 
+A date with both clear and ambiguous evidence keeps its claims and its field in `uncertain` with `ambiguous-date`. Overlapping education permissions and exclusions retain both claims with `unsupported-rule`. Both cases block simulated approval.
+
 ### Review and C
 
 [syntheticReview](../../../src/verification/synthetic.ts) is a trusted local test call. Its input digest is lowercase SHA-256 over UTF-8 `JSON.stringify([draft,inputs.map(({capture,source})=>[capture,source])])` using exact document strings in order. Even reformatting requires review. Keep the decision separate. Never turn a file into an approval call. Require the matching ID, revision, digest, explicit same-event confirmation, simulated rights and one complete supporting notice. The in-memory receipt works once in its own session. Rejection, withdrawal or supersession closes the gate. This call alone has no durable state or real authority. Keep real inputs, reviewer data and logs outside Git and the build.

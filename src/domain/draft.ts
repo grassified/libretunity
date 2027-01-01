@@ -71,7 +71,16 @@ function checkReconciliation(draft: Draft) {
   const absent = [...missing, ...uncertain, ...notApplicable];
   if (
     new Set(absent).size !== absent.length ||
-    claims.some((c) => absent.includes(c.field)) ||
+    // A precise passage and an ambiguous one can concern the same date.
+    claims.some(
+      ({ field }) =>
+        absent.includes(field) &&
+        !(
+          uncertain.includes(field) &&
+          draft.diagnostics.includes("ambiguous-date") &&
+          ["/start", "/end", "/deadline"].includes(field)
+        ),
+    ) ||
     requiredFields.some(
       (f) =>
         !claims.some((c) => c.field === f) &&

@@ -40,7 +40,21 @@ export const extract: (
   const fields = new Set(claims.map(({ field }) => field));
   const uncertain = [
     ...new Set(notices.flatMap((notice) => [...notice.uncertain])),
-  ].filter((field) => !fields.has(field));
+  ];
+  const diagnostics = new Set(notices.flatMap((n) => [...n.diagnostics]));
+  const excluded = new Set(
+    claims.flatMap((c) =>
+      c.field === "/eligibility/excludedEducation" ? c.value : [],
+    ),
+  );
+  if (
+    claims.some(
+      (c) =>
+        c.field === "/eligibility/education" &&
+        c.value.some((level) => excluded.has(level)),
+    )
+  )
+    diagnostics.add("unsupported-rule");
   const missing = requiredFields.filter(
     (field) => !fields.has(field) && !uncertain.includes(field),
   );
@@ -60,9 +74,7 @@ export const extract: (
     uncertain,
     notApplicable,
     review: "pending",
-    diagnostics: [
-      ...new Set(notices.flatMap((notice) => [...notice.diagnostics])),
-    ],
+    diagnostics: [...diagnostics],
     ...reconcile(sorted, claims),
   };
 };

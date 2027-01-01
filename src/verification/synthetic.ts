@@ -50,6 +50,10 @@ function materialize(
         Date.parse(previous.review.at!) > Date.parse(decision.at))) ||
     draft.diagnostics.length ||
     decision.sameEvent !== true ||
+    (captures.length > 1 &&
+      (captures.length !== 2 ||
+        draft.relationships.length !== 1 ||
+        draft.conflicts.some((c) => c.field === "/original/title"))) ||
     draft.relationships.some((r) => r.kind !== "possible-duplicate") ||
     draft.missing.length ||
     draft.uncertain.length ||

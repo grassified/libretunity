@@ -187,3 +187,49 @@ test("rejects duplicate capture IDs and out-of-range capture counts", () => {
     /Expected one to eight captures/,
   );
 });
+
+test("a valid date cannot hide a second source's ambiguous date", () => {
+  const other = withText(workshop.inputs[1]!, "Başlangıç: 02/03/27.");
+  const capture = {
+    ...readCapture(other.capture, other.source),
+    sourceId: "second-source",
+  };
+  const inputs = [
+    workshop.inputs[0]!,
+    {
+      source: other.source.replace("demo-source", "second-source"),
+      capture: JSON.stringify({ ...capture, ...captureIdentity(capture) }),
+    },
+  ];
+  const draft = analyze(inputs);
+  assert.deepEqual(draft.uncertain, ["/start"]);
+  assert.deepEqual(draft.diagnostics, ["ambiguous-date"]);
+  assert.equal(
+    draft.claims.find((c) => c.field === "/start")?.evidence.quote,
+    "2027-02-14",
+  );
+  assert.deepEqual(analyze(inputs.reverse()), draft);
+});
+
+test("negative admission and conflicting education evidence stay explicit", () => {
+  const draft = analyze(
+    workshop.inputs.map((input, i) =>
+      withText(
+        input,
+        i
+          ? "Ücretsiz değil. Lise öğrencileri katılamaz."
+          : "Ücretsiz. Lise öğrencileri katılabilir.",
+      ),
+    ),
+  );
+  assert.deepEqual(
+    draft.claims.filter((c) => c.field === "/fee").map((c) => c.value),
+    [{ free: true }, { free: false }],
+  );
+  assert.equal(draft.conflicts[0]?.field, "/fee");
+  assert.ok(draft.claims.some((c) => c.field === "/eligibility/education"));
+  assert.ok(
+    draft.claims.some((c) => c.field === "/eligibility/excludedEducation"),
+  );
+  assert.ok(draft.diagnostics.includes("unsupported-rule"));
+});

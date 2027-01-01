@@ -163,3 +163,17 @@ test("D: a verbatim private marker is still withheld", (t) => {
     /Private marker/,
   );
 });
+
+test("D: same-event assertion alone cannot join unrelated notices", (t) => {
+  const draft = readDraft(workshop).draft;
+  draft.relationships = [];
+  const input = { ...workshop, draft: JSON.stringify(draft) };
+  assert.throws(
+    () =>
+      editorial(workspace(t)).approve(input, {
+        ...decision,
+        digest: readDraft(input).digest,
+      }),
+    /Unsupported synthetic approval/,
+  );
+});

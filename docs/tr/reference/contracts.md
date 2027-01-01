@@ -40,6 +40,8 @@ Kimlik, UTF-8 `JSON.stringify([sourceId,sourceType,entryId===undefined?"url":"en
 
 Bilinmeyen isteğe bağlı alanları atla. Eksik kritik alanları `missing`, güvenilir çıkarılamayanları `uncertain` içinde belirt. Açık olumsuzluğu değer olarak koru, uygulanamaz yolları `notApplicable` içinde listele. Aynı alanın farklı değerleri varsa çözümsüz çelişkiye tüm iddia kimliklerini ekle. İlişki önerisi iki duyuruya da dayanır. Başlık, zaman veya girdi sırasıyla birleştirme. Editör her çelişkide ayrı bir kararla gerekçe ve seçilen iddiayı belirtir. Seçenek ve kararları özel tut. Düzeltmede sürümü artır, `previousDigest` değerini `checkRevision` ile önceki bağlama bağla.
 
+Aynı tarih için hem açık hem belirsiz kanıt varsa iddialar korunur ve alan `ambiguous-date` ile `uncertain` içinde kalır. Aynı eğitim düzeyine hem izin veren hem de katılımı yasaklayan iddialar `unsupported-rule` ile korunur. Her iki durum da kurgusal onayı engeller.
+
 ### İnceleme ve C
 
 [syntheticReview](../../../src/verification/synthetic.ts) güvenilen yerel test çağrısıdır. Girdi özeti, sıralı ve değişmemiş belge metinleriyle UTF-8 `JSON.stringify([draft,inputs.map(({capture,source})=>[capture,source])])` değerinin küçük harfli SHA-256 özetidir. Biçim değişikliği bile yeniden inceleme ister. Kararı ayrı tut. Dosyayı onay çağrısına dönüştürme. Eşleşen kimlik, sürüm ve özet, aynı etkinliğin açık teyidi, kurgusal hak kararı ve eksiksiz tek destekleyici duyuru gerekir. Bellekteki onay yalnız kendi oturumunda bir kez geçer. Ret, geri çekme veya yerini yeni karara bırakma geçişi kapatır. Bu çağrı tek başına kalıcı durum veya gerçek yetki sağlamaz. Gerçek girdi, editör bilgileri ve günlükleri Git ve derlemeden uzak tut.
