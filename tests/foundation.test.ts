@@ -1,5 +1,4 @@
-import { discover } from "../src/publishing/discover.ts";
-import { catalog, items } from "../src/publishing/demo.ts";
+import { catalog } from "../src/publishing/demo.ts";
 import { replaceOutput } from "../scripts/build.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -19,6 +18,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { discover } from "../src/discovery/catalog.ts";
 import { locales, parse } from "../src/domain/contracts.ts";
 import { index } from "../src/discovery/index.ts";
 import { verifyDemo } from "../src/verification/demo.ts";
@@ -343,7 +343,7 @@ const pageDirectories = [
   "",
   ...locales.flatMap((locale) => [
     "demo/" + locale,
-    ...items.map(({ id }) => "demo/" + locale + "/" + id),
+    ...discover.items.map(({ id }) => "demo/" + locale + "/" + id),
   ]),
 ];
 

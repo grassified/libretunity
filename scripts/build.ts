@@ -1,4 +1,3 @@
-import { discover } from "../src/publishing/discover.ts";
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -12,7 +11,8 @@ import {
 } from "node:fs";
 import { join, posix, relative, sep } from "node:path";
 import { assets } from "../src/io/assets.ts";
-import { catalog, items } from "../src/publishing/demo.ts";
+import { catalog } from "../src/publishing/demo.ts";
+import { discover } from "../src/discovery/catalog.ts";
 import { checkAssets, checkBundle, localText } from "../src/io/local.ts";
 import { locales } from "../src/domain/contracts.ts";
 
@@ -25,7 +25,7 @@ function checkOutput(dir: string) {
     "demo/discover-v1.json",
     ...locales.flatMap((l) => [
       "demo/" + l + "/index.html",
-      ...items.map(({ id }) => "demo/" + l + "/" + id + "/index.html"),
+      ...discover.items.map(({ id }) => "demo/" + l + "/" + id + "/index.html"),
     ]),
   ]);
   const pages = [...expected].filter((path) => path.endsWith(".html"));

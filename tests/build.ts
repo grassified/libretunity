@@ -1,10 +1,10 @@
-import { discover } from "../src/publishing/discover.ts";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { locales } from "../src/domain/contracts.ts";
 import { messages } from "../src/ui/messages.ts";
-import { catalog, items } from "../src/publishing/demo.ts";
+import { catalog } from "../src/publishing/demo.ts";
+import { discover } from "../src/discovery/catalog.ts";
 const escapeText = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 function build(base: string) {
@@ -28,17 +28,27 @@ function build(base: string) {
   for (const locale of locales) {
     const m = messages[locale];
     const path = "demo/" + locale + "/";
+    const other = locale === "tr" ? "en" : "tr";
     const list = read(path + "index.html");
-    for (const item of items) {
+    assert.ok(list.includes('href="' + base + "demo/" + other + '/"'));
+    for (const item of discover.items) {
       assert.ok(list.includes('href="' + base + path + item.id + '/"'));
       const detail = read(path + item.id + "/index.html");
       assert.ok(detail.includes('href="' + base + path + '"'));
+      assert.ok(
+        detail.includes(
+          'href="' + base + "demo/" + other + "/" + item.id + '/"',
+        ),
+      );
       for (const html of [list, detail]) {
+        assert.ok(html.includes('href="' + item.source.url + '"'));
         for (const required of [
           'lang="' + locale + '"',
           m.demo,
           m.review,
           m.source,
+          m.status,
+          m.scheduled,
           m.unknown,
           escapeText(item.title[locale]),
           m.deadline,
