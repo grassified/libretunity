@@ -21,7 +21,7 @@ git diff --check
 
 [Ana dal kurallarına](https://github.com/grassified/libretunity/rules) göre yalnızca kurucu PR üzerinden birleştirebilir. Herkes için dal güncel olmalı, `validate` başarılı olmalı ve inceleme görüşmeleri çözülmelidir. Ana dala doğrudan veya zorla gönderme ve dalı silme yasaktır.
 
-İnceleme kuralı bir onay ister. Yeni incelenebilir commit önceki onayı düşürür. GitHub istisnayı PR’ı birleştiren hesaba göre uygular. Kurucu kendi PR’ını başka birinin onayı olmadan birleştirebilir. Teknik olarak aynı istisnayı başkasının PR’ında da kullanabilir. Proje kuralı gereği kurucu katkı sahiplerinin değişikliklerini birleştirmeden önce incelemelidir. Bu istisna bütünlük denetimlerini kaldırmaz.
+İnceleme kuralı bir onay ister. Yeni incelenebilir commit önceki onayı düşürür. GitHub istisnayı PR’ı birleştiren hesaba göre uygular. Kurucu kendi PR’ını başka birinin onayı olmadan birleştirebilir. Teknik olarak aynı istisnayı başkasının PR’ında da kullanabilir. Kurucu katkıları [W1-E.1 yönetim kararı](GOVERNANCE.md) uyarınca açıkça kabul edebilir. Yalnızca gerçekleşen incelemeleri kaydet. Bu istisna bütünlük denetimlerini kaldırmaz.
 
 Ret durumunda hedef dalı, CI kayıtlarını ve açık görüşmeleri denetle. Görev dalını düzelt ve yeniden inceleme iste. Yazma erişimin yoksa çatal ve PR kullan.
 
@@ -52,7 +52,7 @@ git diff --check
 
 Under the [main branch rules](https://github.com/grassified/libretunity/rules), only the founder can merge, and only through a PR. Everyone must keep the branch up to date, pass `validate` and resolve review conversations. Direct pushes, force pushes and deletion of main are blocked.
 
-The review rule requires one approval. New reviewable commits dismiss stale approvals. GitHub applies the exception to the account performing the merge. The founder can merge their own PR without another person’s approval. The same exception technically applies when the founder merges someone else’s PR. Project policy requires the founder to review contributors’ changes before merging. The exception never waives integrity checks.
+The review rule requires one approval. New reviewable commits dismiss stale approvals. GitHub applies the exception to the account performing the merge. The founder can merge their own PR without another person’s approval. The same exception technically applies when the founder merges someone else’s PR. The founder may explicitly accept contributions under the [W1-E.1 governance decision](GOVERNANCE.md). Record only reviews that actually occurred. The exception never waives integrity checks.
 
 On rejection check the target branch, CI logs and outstanding reviews. Fix your task branch and request fresh review. Without write access use a fork and PR.
 
