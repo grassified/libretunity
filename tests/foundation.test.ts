@@ -18,7 +18,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { parse } from "../src/domain/contracts.ts";
+import { discover } from "../src/discovery/catalog.ts";
+import { locales, parse } from "../src/domain/contracts.ts";
 import { index } from "../src/discovery/index.ts";
 import { verifyDemo } from "../src/verification/demo.ts";
 import { exportDraft } from "../src/verification/intake.ts";
@@ -338,6 +339,14 @@ test("assets reject active or substituted artwork, wrong formats, traversal and 
   );
   assert.throws(() => validateAsset(file, Buffer.alloc(65537)), /size/);
 });
+const pageDirectories = [
+  "",
+  ...locales.flatMap((locale) => [
+    "demo/" + locale,
+    ...discover.items.map(({ id }) => "demo/" + locale + "/" + id),
+  ]),
+];
+
 test("missing or substituted assets fail without replacing a previous build", () => {
   const root = mkdtempSync(join(tmpdir(), "assets-"));
   try {
@@ -348,17 +357,15 @@ test("missing or substituted assets fail without replacing a previous build", ()
       () =>
         replaceOutput(root, (dir) => {
           cpSync("public", dir, { recursive: true });
-          for (const path of [
-            "",
-            "demo/tr/",
-            "demo/en/",
-            "demo/tr/demo-robotics/",
-            "demo/en/demo-robotics/",
-          ]) {
+          for (const path of pageDirectories) {
             mkdirSync(join(dir, path), { recursive: true });
             writeFileSync(join(dir, path, "index.html"), "page");
           }
           writeFileSync(join(dir, "demo/catalog-v1.json"), "{}");
+          writeFileSync(
+            join(dir, "demo/discover-v1.json"),
+            JSON.stringify(discover),
+          );
           writeFileSync(join(dir, "assets/voice-nav-light.svg"), "<svg/>");
         }),
       /Unsafe SVG/,
@@ -436,6 +443,8 @@ test("reject malformed pages, wrong catalog, hard links and extra directories be
       "empty",
       "truncated",
       "wrong-language",
+      "discover",
+      "private",
       "json",
       "link",
       "extra",
@@ -444,13 +453,7 @@ test("reject malformed pages, wrong catalog, hard links and extra directories be
         () =>
           replaceOutput(root, (dir) => {
             cpSync("public", dir, { recursive: true });
-            for (const path of [
-              "",
-              "demo/tr",
-              "demo/en",
-              "demo/tr/demo-robotics",
-              "demo/en/demo-robotics",
-            ]) {
+            for (const path of pageDirectories) {
               mkdirSync(join(dir, path), { recursive: true });
               const lang = path.includes("/en") ? "en" : "tr";
               writeFileSync(
@@ -464,7 +467,19 @@ test("reject malformed pages, wrong catalog, hard links and extra directories be
               join(dir, "demo/catalog-v1.json"),
               fault === "json" ? "{}" : JSON.stringify(catalog),
             );
+            writeFileSync(
+              join(dir, "demo/discover-v1.json"),
+              fault === "discover" ? "{}" : JSON.stringify(discover),
+            );
             const home = join(dir, "index.html");
+            if (fault === "private")
+              writeFileSync(
+                home,
+                readFileSync(home, "utf8").replace(
+                  "content",
+                  "PRIVATE-SENTINEL",
+                ),
+              );
             if (fault === "empty") writeFileSync(home, "");
             if (fault === "truncated")
               writeFileSync(home, readFileSync(home, "utf8").slice(0, -20));
@@ -476,11 +491,13 @@ test("reject malformed pages, wrong catalog, hard links and extra directories be
             }
             if (fault === "extra") mkdirSync(join(dir, "unlisted"));
           }),
-        fault === "json"
-          ? /catalog projection/
-          : ["link", "extra"].includes(fault)
-            ? /Unexpected static/
-            : /Incomplete static page/,
+        fault === "discover"
+          ? /Discover projection/
+          : fault === "json"
+            ? /catalog projection/
+            : ["link", "extra"].includes(fault)
+              ? /Unexpected static/
+              : /Incomplete static page/,
       );
       assert.equal(localText("dist/index.html", root), "previous");
     }

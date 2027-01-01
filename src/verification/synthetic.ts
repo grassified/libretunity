@@ -1,5 +1,10 @@
 import { stringify } from "yaml";
-import type { Claim, Discover, Field } from "../domain/contracts.ts";
+import {
+  parse,
+  type Claim,
+  type Discover,
+  type Field,
+} from "../domain/contracts.ts";
 import {
   readDraft,
   requiredFields,
@@ -22,18 +27,33 @@ export type SyntheticDecision = {
 export type ReviewState =
   "pending" | "approved" | "rejected" | "superseded" | "withdrawn";
 
-// Only the first publication of a day-only, individual-entry workshop.
+type Prior = { yaml: string; digest: string };
 // Keep the full dispute and reviewer reasons in the private context.
-function materialize(input: ReviewInput, decision: SyntheticDecision) {
+function materialize(
+  input: ReviewInput,
+  decision: SyntheticDecision,
+  prior?: Prior,
+) {
   const { draft, captures, digest } = readDraft(input);
+  const previous = prior && parse("opportunity", prior.yaml);
+  if (prior) verifyDemo(input.inputs[0]!.source, [prior.yaml]);
   if (
     decision.reviewer !== "synthetic-editor" ||
     decision.rights !== "simulation-only" ||
     decision.digest !== digest ||
     decision.id !== draft.id ||
     decision.revision !== draft.revision ||
-    draft.revision !== 1 ||
+    draft.revision !== (previous?.revision ?? 1) ||
+    draft.previousDigest !== prior?.digest ||
+    (previous &&
+      (previous.id !== draft.id ||
+        Date.parse(previous.review.at!) > Date.parse(decision.at))) ||
+    draft.diagnostics.length ||
     decision.sameEvent !== true ||
+    (captures.length > 1 &&
+      (captures.length !== 2 ||
+        draft.relationships.length !== 1 ||
+        draft.conflicts.some((c) => c.field === "/original/title"))) ||
     draft.relationships.some((r) => r.kind !== "possible-duplicate") ||
     draft.missing.length ||
     draft.uncertain.length ||
@@ -93,10 +113,19 @@ function materialize(input: ReviewInput, decision: SyntheticDecision) {
     return claim.value;
   }
   const at = decision.at;
+  // The v1 snapshot records edits and one final approval. Earlier
+  // approvals stay intact in their separate immutable YAML editions.
+  const history = previous
+    ? [
+        ...previous.history.slice(0, -1),
+        { revision: draft.revision, at, action: "edit" },
+      ]
+    : [{ revision: 1, at: capture.retrieved, action: "create" }];
+  const revision = draft.revision + 1;
   const yaml = stringify({
     version: 1,
     id: draft.id,
-    revision: 2,
+    revision,
     original: { locale: "tr", title: value("/original/title") },
     translations: [{ locale: "en", title: value("/translations/0/title") }],
     organizer: { name: value("/organizer/name") },
@@ -126,12 +155,15 @@ function materialize(input: ReviewInput, decision: SyntheticDecision) {
         basis: "human",
       },
     ],
-    history: [
-      { revision: 1, at: capture.retrieved, action: "create" },
-      { revision: 2, at, action: "approve" },
-    ],
+    history: [...history, { revision, at, action: "approve" }],
   });
-  const item = verifyDemo(input.inputs[0]!.source, [yaml])[0]!;
+  return { yaml, catalog: projectWorkshop(input.inputs[0]!.source, yaml) };
+}
+
+// Shape validation alone grants no authority. Callers bind the bytes first.
+export function projectWorkshop(source: string, yaml: string) {
+  const item = verifyDemo(source, [yaml])[0]!;
+  if (/private-sentinel/i.test(yaml)) throw Error("Özel veri / Private marker");
   const catalog: Discover = {
     version: 1,
     synthetic: true,
@@ -148,16 +180,16 @@ function materialize(input: ReviewInput, decision: SyntheticDecision) {
         notApplicable: item.notApplicable,
         unknown: ["/deadline", "/fee", "/eligibility", "/location"],
         source: item.source,
-        review: { state: "approved", at },
+        review: { state: "approved", at: item.review.at },
       },
     ],
   };
-  return { yaml, catalog: readDiscover(JSON.stringify(catalog)) };
+  return readDiscover(JSON.stringify(catalog));
 }
 
 // Trusted test harness only. Never expose approve to a file importer.
 // A receipt is local object identity, never a deserializable permission.
-export function syntheticReview() {
+export function syntheticReview(prior?: Prior) {
   let state: ReviewState = "pending";
   let receipt: object | undefined;
   let approved: ReturnType<typeof materialize> | undefined;
@@ -168,7 +200,7 @@ export function syntheticReview() {
     },
     approve(input: ReviewInput, decision: SyntheticDecision) {
       if (state !== "pending") throw Error("Review closed");
-      approved = materialize(input, decision);
+      approved = materialize(input, decision, prior);
       digest = decision.digest;
       state = "approved";
       receipt = Object.freeze({ digest });

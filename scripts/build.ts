@@ -11,7 +11,8 @@ import {
 } from "node:fs";
 import { join, posix, relative, sep } from "node:path";
 import { assets } from "../src/io/assets.ts";
-import { catalog, items } from "../src/publishing/demo.ts";
+import { catalog } from "../src/publishing/demo.ts";
+import { discover } from "../src/discovery/catalog.ts";
 import { checkAssets, checkBundle, localText } from "../src/io/local.ts";
 import { locales } from "../src/domain/contracts.ts";
 
@@ -21,9 +22,10 @@ function checkOutput(dir: string) {
     "index.html",
     ...Object.keys(assets),
     "demo/catalog-v1.json",
+    "demo/discover-v1.json",
     ...locales.flatMap((l) => [
       "demo/" + l + "/index.html",
-      ...items.map(({ id }) => "demo/" + l + "/" + id + "/index.html"),
+      ...discover.items.map(({ id }) => "demo/" + l + "/" + id + "/index.html"),
     ]),
   ]);
   const pages = [...expected].filter((path) => path.endsWith(".html"));
@@ -47,10 +49,13 @@ function checkOutput(dir: string) {
   checkBundle(dir);
   if (localText("demo/catalog-v1.json", dir) !== JSON.stringify(catalog))
     throw Error("Unexpected catalog projection");
+  if (localText("demo/discover-v1.json", dir) !== JSON.stringify(discover))
+    throw Error("Geçersiz keşif çıktısı / Unexpected Discover projection");
   for (const path of pages) {
     const page = localText(path, dir);
     const locale = path.split("/")[1] ?? "tr";
     if (
+      /private-sentinel|synthetic-editor|ev-workshop/i.test(page) ||
       !page.startsWith('<!DOCTYPE html><html lang="' + locale + '"') ||
       !page.includes('<main id="main"') ||
       !page.includes("</main>") ||
