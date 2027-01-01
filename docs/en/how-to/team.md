@@ -36,7 +36,7 @@ In a clean new clone replace `BRANCH` and `SHA` in `git switch -c BRANCH SHA` wi
 
 For a shared change send D and each affected owner the failing fixture, path, old and new shapes, reader impact, migration and rollback. Agree together before editing. D coordinates types, schemas, tests and examples in one change. Integrate A into B, then B into D and finally D into C. All four can start from the examples.
 
-Each handoff must include branch, revision, owned paths, input → output, failing example, focused results, `npm run verify` results, TR/EN impact, omissions, AI use and rollback. Follow [contribution](../../../CONTRIBUTING.md) and [disclosure](../../../AI-USAGE.md) rules. Require independent review and green CI. No real records, unauthorized remote operations, publication or implied editor role.
+Each handoff must include branch, revision, owned paths, input → output, failing example, focused results, `npm run verify` results, TR/EN impact, omissions, AI use and rollback. Follow [contribution](../../../CONTRIBUTING.md) and [disclosure](../../../AI-USAGE.md) rules. Request founder review and wait for green CI. No real records, unauthorized remote operations, publication or implied editor role.
 
 ## Schedule
 

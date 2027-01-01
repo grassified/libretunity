@@ -36,7 +36,7 @@ Temiz yeni kopyada `git switch -c BRANCH SHA` içindeki `BRANCH` ve `SHA` yerine
 
 Ortak değişiklik için D’ye ve etkilenen her sahibine başarısız örneği, yolu, eski ve yeni yapıları, okuyucu etkisini, geçişi ve geri dönüşü ilet. Düzenlemeden önce birlikte anlaşın. D türleri, şemaları, testleri ve örnekleri tek değişiklikte koordine eder. Önce A ile B’yi, sonra B ile D’yi ve son olarak D ile C’yi bütünleştir. Dördü de örneklerle başlayabilir.
 
-Her devirde dal, sürüm, sahip olunan yollar, girdi → çıktı, hata örneği, odaklı sonuçlar, `npm run verify` sonuçları, TR/EN etkisi, denenmeyenler, yapay zekâ kullanımı ve geri dönüş yer alsın. [Katkı](../../../CONTRIBUTING.md) ve [beyan](../../../AI-USAGE.md) kurallarına uy. Bağımsız inceleme ve başarılı CI iste. Gerçek kayıt, izinsiz uzak işlem, yayın veya kendiliğinden editörlük yetkisi yok.
+Her devirde dal, sürüm, sahip olunan yollar, girdi → çıktı, hata örneği, odaklı sonuçlar, `npm run verify` sonuçları, TR/EN etkisi, denenmeyenler, yapay zekâ kullanımı ve geri dönüş yer alsın. [Katkı](../../../CONTRIBUTING.md) ve [beyan](../../../AI-USAGE.md) kurallarına uy. Kurucudan inceleme iste ve CI kontrollerinin geçmesini bekle. Gerçek kayıt, izinsiz uzak işlem, yayın veya kendiliğinden editörlük yetkisi yok.
 
 ## Takvim
 
