@@ -1,3 +1,4 @@
+import { discover } from "../src/publishing/discover.ts";
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -21,6 +22,7 @@ function checkOutput(dir: string) {
     "index.html",
     ...Object.keys(assets),
     "demo/catalog-v1.json",
+    "demo/discover-v1.json",
     ...locales.flatMap((l) => [
       "demo/" + l + "/index.html",
       ...items.map(({ id }) => "demo/" + l + "/" + id + "/index.html"),
@@ -47,10 +49,13 @@ function checkOutput(dir: string) {
   checkBundle(dir);
   if (localText("demo/catalog-v1.json", dir) !== JSON.stringify(catalog))
     throw Error("Unexpected catalog projection");
+  if (localText("demo/discover-v1.json", dir) !== JSON.stringify(discover))
+    throw Error("Geçersiz keşif çıktısı / Unexpected Discover projection");
   for (const path of pages) {
     const page = localText(path, dir);
     const locale = path.split("/")[1] ?? "tr";
     if (
+      /private-sentinel|synthetic-editor|ev-workshop/i.test(page) ||
       !page.startsWith('<!DOCTYPE html><html lang="' + locale + '"') ||
       !page.includes('<main id="main"') ||
       !page.includes("</main>") ||

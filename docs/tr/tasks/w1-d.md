@@ -2,7 +2,7 @@
 
 [Görevler](../how-to/team.md) · [Türler](../../../src/domain/workflow.ts) · [Sözleşmeler](../reference/contracts.md) · [Örnekler](../../../fixtures/synthetic/w1/)
 
-İncelemeyi belirli bir sürüme bağla ve güvenli yerel çıktı üret. İlk yayın için bellekte kurgusal denetim var. Kalıcı işlem ve kurtarma akışı eksik. Mevcut çalışmayı sürdür, paralel kopya başlatma.
+İncelemeyi sürüme bağlamak için mevcut yerel simülasyonu kullan. Yalnızca kurgusal atölye verisi desteklenir.
 
 ## Sınırlar ve ilk adımlar
 
@@ -14,9 +14,17 @@
 
 Eski sürüme yazmayı, düzeltmeyi, geri çekmeyi, tekrar kullanımı, özel işaretleri, bağımsız okumayı, başarısız derlemeyi ve kurtarmayı sına. Kararları özel tut. YAML veya test örneğinden yetki verme. Gerçek yayın için ayrı insan yetkisi ve haklar gerekir. Canlı doğrulama hizmeti veya dağıtım yok.
 
-Bugünkü komutlar yalnızca mevcut sınırları doğrular. Uygulama için başarısız örnek ve yeni testler ekle. Yalnızca kurgusal veriyi kullan. Gerçek yayın yok. [Devir listesine](../how-to/team.md) göre girdi, çıktı, sonuçlar, eksikler ve geri dönüşü PR’a ekle.
+Sınır ve kalıcılık testlerini çalıştır. Yalnızca kurgusal veriyi kullan. Gerçek yayın yok. [Devir listesine](../how-to/team.md) göre girdi, çıktı, sonuçlar, eksikler ve geri dönüşü PR’a ekle.
 
 ```sh
-node --test --test-isolation=none tests/w1-d.test.ts
+node --test --test-isolation=none tests/w1-d.test.ts tests/editorial.test.ts
 npm run verify
 ```
+
+## Yerel deneme
+
+Çalışma kopyasının dışında erişimi kısıtlı boş bir dizinde [güvenilen aracı](../../../src/publishing/editorial.ts) kullan. Doğrulanmış taslağı, kaynakları ve seçenekleri incele. Kodda `editorial(root)` çağır. Her çelişki için açık seçim ve gerekçeyle `approve(input, decision)` çağır. Dönen onayı bir kez `publish(input, receipt)` çağrısına ver. Dönen denetim noktasını ayrı sakla. Gönderilen dosyalardan karar veya denetim noktası yükleme. [Testler](../../../tests/editorial.test.ts) yalnızca kurgusal örnekler kullanır.
+
+`editorial(root, head)` ile yeniden aç. Düzeltmede sıradaki taslak sürümü, önceki girdi özeti ve yeni inceleme gerekir. Her sürüm kendi YAML dosyasını korur. `withdraw()` boş çıktı kaydeder ve diziyi kapatır. Yalnızca güncel çıktıyı `readEdition(root, head)` ile oku. Çalışma dizinini sunma. Kesintide yazıcıları durdur, yarım kalan dizinleri ve kullanılmadığını doğruladığın kilidi ayır, sakladığın denetim noktasıyla karşılaştır. Uyuşmazlıkta dur. Denetim noktasını tahmin etme, geri çekilen içeriği geri yükleme.
+
+Yerel derlemede `LIBRETUNITY_EDITION_ROOT` (mutlak dizin) ve `LIBRETUNITY_EDITION_PIN` (güvenilen denetim noktasından `generation:hash`) değerlerini birlikte ayarla. `npm run build` çalıştır ve `demo/discover-v1.json` dosyasını incele. Eksik ayar hata verir. İkisi de yoksa özeti bağımsız olarak sabitlenmiş demo kullanılır. Derleme boyunca sürümü sabit tut. Eski katalog ayrı kalır. Başarısız derleme önceki çıktıyı korur. Geri çekmeden önce sunumu durdur ve yeni derlemeyi doğrula. Deneme güvenilen yerel kod ve depolama varsayar. Editör kimliğini doğrulayamaz veya yöneticinin eski sürüme dönmesini engelleyemez.

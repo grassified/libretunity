@@ -1,3 +1,4 @@
+import { discover } from "../src/publishing/discover.ts";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -18,6 +19,12 @@ function build(base: string) {
   });
   const read = (name: string) => readFileSync("dist/" + name, "utf8");
   assert.deepEqual(JSON.parse(read("demo/catalog-v1.json")), catalog);
+  const exported = read("demo/discover-v1.json");
+  assert.deepEqual(JSON.parse(exported), discover);
+  assert.doesNotMatch(
+    exported,
+    /private-sentinel|synthetic-editor|history|digest|evidence|locator|claims|resolution/i,
+  );
   for (const locale of locales) {
     const m = messages[locale];
     const path = "demo/" + locale + "/";
