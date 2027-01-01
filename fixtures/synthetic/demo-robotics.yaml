@@ -1,0 +1,27 @@
+# Simulated approval only. No real opportunity, rights decision or reviewer.
+version: 1
+id: demo-robotics
+revision: 2
+original: { locale: tr, title: "Robotik & Tasarım <Atölye>" }
+translations:
+  - { locale: en, title: "Robotics & Design <Workshop>" }
+organizer: { name: Example Lab }
+categories: [robotics]
+start: { precision: day, value: "2027-02-14" }
+team: { required: false }
+official: https://example.org/news/robot
+status: scheduled
+review: { state: approved, at: "2026-12-29T10:00:00Z" }
+notApplicable: [/team/min]
+evidence:
+  - id: ev-demo
+    source: demo-source
+    url: https://example.org/news/robot
+    retrieved: "2026-12-29T09:00:00Z"
+    fields:
+      [/original, /organizer, /categories, /start, /team, /official, /status]
+    locator: "Synthetic notice, paragraph 1"
+    basis: human
+history:
+  - { revision: 1, at: "2026-12-29T09:30:00Z", action: create }
+  - { revision: 2, at: "2026-12-29T10:00:00Z", action: approve }

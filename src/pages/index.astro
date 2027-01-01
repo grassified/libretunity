@@ -1,0 +1,41 @@
+---
+import Shell from "../ui/Shell.astro";
+import Icon from "../ui/Icon.astro";
+import { messages } from "../ui/messages.ts";
+const base = import.meta.env.BASE_URL;
+---
+
+<Shell locale="tr" title="Keşfet / Discover" entry>
+  <div class="hero welcome">
+    <h1>
+      {messages.tr.tagline}
+      <br />
+      <span lang="en">{messages.en.tagline}</span>
+    </h1>
+    <div class="choices">
+      {(["tr", "en"] as const).map((lang) => (
+        <a
+          class="button"
+          lang={lang}
+          hreflang={lang}
+          href={base + "demo/" + lang + "/"}
+        >
+          {lang === "tr" ? "Türkçe" : "English"}
+          <Icon name="arrow" />
+        </a>
+      ))}
+    </div>
+    <img
+      class="ridge"
+      src={base + "assets/ridge.svg"}
+      alt=""
+      width="720"
+      height="280"
+    />
+  </div>
+  <p class="intro">
+    {messages.tr.demo}
+    <br />
+    <span lang="en">{messages.en.demo}</span>
+  </p>
+</Shell>

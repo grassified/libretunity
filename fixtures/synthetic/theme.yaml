@@ -1,0 +1,10 @@
+version: 1
+id: ink
+name: { tr: Mürekkep, en: Ink }
+light:
+  { surface: "#ffffff", text: "#172638", accent: "#006659", focus: "#8e2517" }
+dark:
+  { surface: "#101720", text: "#f7f9ff", accent: "#65e2c0", focus: "#ffb491" }
+font: serif
+radius: 2
+logo: assets/ink.svg

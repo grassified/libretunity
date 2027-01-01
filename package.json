@@ -1,0 +1,41 @@
+{
+  "name": "libretunity",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "node scripts/astro.ts dev --host 127.0.0.1",
+    "check": "node scripts/astro.ts check && tsc --noEmit",
+    "lint": "oxlint src scripts tests astro.config.ts --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "audit:release": "npm audit --audit-level=high",
+    "validate": "npm run format:check && npm run lint && npm run check && npm run docs:check && npm test",
+    "build": "node scripts/build.ts",
+    "verify": "npm run validate && node tests/build.ts",
+    "preview": "node scripts/astro.ts preview --host 127.0.0.1",
+    "build:subpath": "node scripts/build.ts --subpath",
+    "docs:check": "node scripts/docs.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.5",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "astro": "7.5.7",
+    "github-slugger": "2.0.0",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "satteri": "0.11.7",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

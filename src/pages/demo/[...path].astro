@@ -1,0 +1,202 @@
+---
+import { locales, type Locale } from "../../domain/contracts.ts";
+import { items, type Item } from "../../publishing/demo.ts";
+import { index } from "../../discovery/index.ts";
+import { messages } from "../../ui/messages.ts";
+import Shell from "../../ui/Shell.astro";
+import Icon from "../../ui/Icon.astro";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) => [
+    { params: { path: locale }, props: { locale } },
+    ...items.map((item) => ({
+      params: { path: locale + "/" + item.id },
+      props: { locale, item },
+    })),
+  ]);
+}
+interface Props {
+  locale: Locale;
+  item?: Item;
+}
+const { locale, item } = Astro.props;
+const m = messages[locale];
+const base = import.meta.env.BASE_URL;
+const home = base + "demo/" + locale + "/";
+const rows = item ? [item] : index(items, locale);
+const date = (day: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
+    new Date(day),
+  );
+---
+
+<Shell
+  locale={locale}
+  title={(item?.title[locale] ?? m.browse) + " · " + m.demo}
+  id={item?.id}
+>
+  {!item && (
+    <div class="hero">
+      <h1>{m.browse}</h1>
+      <p>{m.tagline}</p>
+      <label class="search js">
+        <Icon name="search" />
+        <input
+          type="search"
+          autocomplete="off"
+          maxlength="256"
+          aria-label={m.search}
+          placeholder={m.placeholder}
+        />
+      </label>
+      <img
+        class="ridge"
+        width="720"
+        height="280"
+        src={base + "assets/ridge.svg"}
+        alt=""
+      />
+    </div>
+  )}
+  <div class="bar">
+    {item ? (
+      <a href={home}>
+        <Icon name="back" />
+        {m.back}
+      </a>
+    ) : (
+      <strong role="status" aria-atomic="true">
+        <span id="total">{rows.length}</span> <span id="unit">{m.count}</span>
+      </strong>
+    )}
+    <span>
+      <Icon name="info" />
+      {m.demo}
+    </span>
+  </div>
+  {rows.map((row) => {
+    const category = row.categories
+      .map((c) => (c === "robotics" ? m.robotics : c))
+      .join(", ");
+    return (
+      <article
+        class:list={{ detail: !!item }}
+        data-search={
+          item
+            ? undefined
+            : [row.title[locale], category, row.organizer].join(" ")
+        }
+      >
+        <div class="primary">
+          <div class="summary">
+            <time
+              class="stamp"
+              datetime={row.day}
+              aria-label={m.date + " " + date(row.day, { dateStyle: "long" })}
+            >
+              <b>{date(row.day, { month: "short" })}</b>
+              <strong>{row.day.slice(-2)}</strong>
+              {row.day.slice(0, 4)}
+            </time>
+            <div class="copy">
+              <p class="byline">
+                <strong>{category}</strong>
+                <span>
+                  <span class="sr">{m.organizer} </span>
+                  {row.organizer}
+                </span>
+              </p>
+              {item ? (
+                <h1>{row.title[locale]}</h1>
+              ) : (
+                <h2>
+                  <a href={home + row.id + "/"}>
+                    {row.title[locale]}
+                    <Icon name="arrow" />
+                  </a>
+                </h2>
+              )}
+              <small>{m.title}</small>
+            </div>
+          </div>
+          <dl aria-label={m.details}>
+            <div>
+              <dt>
+                <Icon name="clock" />
+                {m.date}
+              </dt>
+              <dd>
+                <time datetime={row.day}>
+                  {date(row.day, { dateStyle: "long" })}
+                </time>
+                {item && <small>{m.time}</small>}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Icon name="pin" />
+                {m.place}
+              </dt>
+              <dd>{m.missing}</dd>
+            </div>
+          </dl>
+        </div>
+        <aside>
+          <h2>
+            <Icon name="question" />
+            {m.facts}
+          </h2>
+          <p class="due">
+            {m.deadline}
+            <strong>{m.missing}</strong>
+          </p>
+          <p>{m.unknown}</p>
+          {item ? (
+            <>
+              <p>{m.team}</p>
+              <h3>{m.check}</h3>
+              <p>{m.question}</p>
+            </>
+          ) : (
+            <a class="button" href={home + row.id + "/"}>
+              {m.next}
+              <Icon name="arrow" />
+            </a>
+          )}
+        </aside>
+        <section class="proof">
+          {item && <h2>{m.evidence}</h2>}
+          <div>
+            <p>
+              <Icon name="document" />
+              {m.review}
+            </p>
+            <time datetime={row.review.at}>
+              {date(row.review.at, { dateStyle: "medium", timeStyle: "short" })}{" "}
+              UTC
+            </time>
+          </div>
+          <a href={row.source.url} rel="noreferrer">
+            {m.source}
+            <Icon name="external" />
+          </a>
+          {item && (
+            <small>
+              {m.official} · {row.source.id} ·{" "}
+              {new URL(row.source.url).hostname}
+            </small>
+          )}
+        </section>
+      </article>
+    );
+  })}
+  {!item && (
+    <div class="empty" id="empty" hidden={!!rows.length}>
+      <Icon name="search" />
+      <h2>{m.empty}</h2>
+      <button class="button js" id="reset">
+        {m.reset}
+      </button>
+    </div>
+  )}
+</Shell>

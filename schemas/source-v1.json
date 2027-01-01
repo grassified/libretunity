@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/source-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 256},
+    "url": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^https://[A-Za-z0-9.-]+(?:/[^\\s#]*)?$"},
+    "locale": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Z]{2}$"},
+        "areas": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": ["country"]
+    },
+    "adapter": {"enum": ["api", "rss", "atom", "ical", "jsonld", "html", "pdf", "manual", "custom"]},
+    "plugin": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "selectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {"enum": ["items", "title", "description", "deadline", "date", "link", "organizer"]},
+          "css": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-zA-Z0-9.# >_-]+$"},
+          "attribute": {"enum": ["href", "datetime", "content"]},
+          "transforms": {
+            "type": "array",
+            "items": {"enum": ["trim", "collapse", "resolve-url", "parse-date"]},
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": ["field", "css"]
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "everyHours": {"type": "integer", "minimum": 1, "maximum": 720},
+        "zone": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^(UTC|[A-Za-z_]+(/[A-Za-z_+-]+)+)$"}
+      },
+      "required": ["everyHours", "zone"]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["off", "manual", "scheduled"]},
+        "rights": {"enum": ["unresolved", "link-only", "facts", "licensed"]},
+        "robots": {"enum": ["pending", "blocked", "checked"]},
+        "terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://[A-Za-z0-9.-]+(?:/[^\\s#]*)?$"
+        },
+        "approval": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+        "checkedAt": {"type": "string", "format": "date-time", "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"},
+        "requestsPerHour": {"type": "integer", "minimum": 1, "maximum": 12},
+        "maxBytes": {"type": "integer", "minimum": 1, "maximum": 2000000},
+        "timeoutSeconds": {"type": "integer", "minimum": 1, "maximum": 20}
+      },
+      "required": ["mode", "rights", "robots", "requestsPerHour", "maxBytes", "timeoutSeconds"]
+    }
+  },
+  "required": ["version", "id", "name", "url", "locale", "geography", "adapter", "policy"]
+}

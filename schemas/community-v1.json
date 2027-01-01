@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/community-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tr": {"type": "string", "minLength": 1, "maxLength": 256},
+        "en": {"type": "string", "minLength": 1, "maxLength": 256}
+      },
+      "required": ["tr", "en"]
+    },
+    "type": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "locales": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "theme": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Z]{2}$"},
+        "areas": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": ["country"]
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "categories": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "formats": {
+          "type": "array",
+          "items": {"enum": ["online", "onsite", "hybrid"]},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "areas": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interests": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "education": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "freeOnly": {"type": "boolean"}
+      }
+    }
+  },
+  "required": ["version", "id", "name", "type", "locales", "theme"]
+}

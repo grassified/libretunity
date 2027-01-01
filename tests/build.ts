@@ -1,0 +1,110 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import assert from "node:assert/strict";
+import { locales } from "../src/domain/contracts.ts";
+import { messages } from "../src/ui/messages.ts";
+import { catalog, items } from "../src/publishing/demo.ts";
+const escapeText = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function build(base: string) {
+  execFileSync(process.execPath, ["scripts/build.ts"], {
+    env: {
+      ...process.env,
+      ASTRO_TELEMETRY_DISABLED: "1",
+      LIBRETUNITY_BASE: base,
+      TZ: process.env["TZ"] ?? "UTC",
+    },
+    stdio: "inherit",
+  });
+  const read = (name: string) => readFileSync("dist/" + name, "utf8");
+  assert.deepEqual(JSON.parse(read("demo/catalog-v1.json")), catalog);
+  for (const locale of locales) {
+    const m = messages[locale];
+    const path = "demo/" + locale + "/";
+    const list = read(path + "index.html");
+    for (const item of items) {
+      assert.ok(list.includes('href="' + base + path + item.id + '/"'));
+      const detail = read(path + item.id + "/index.html");
+      assert.ok(detail.includes('href="' + base + path + '"'));
+      for (const html of [list, detail]) {
+        for (const required of [
+          'lang="' + locale + '"',
+          m.demo,
+          m.review,
+          m.source,
+          m.unknown,
+          escapeText(item.title[locale]),
+          m.deadline,
+          m.place,
+          m.missing,
+          ...item.categories.map((c) => (c === "robotics" ? m.robotics : c)),
+          escapeText(item.organizer),
+          base + "assets/",
+          base + "demo/catalog-v1.json",
+        ])
+          assert.ok(html.includes(required), required);
+        assert.doesNotMatch(
+          html,
+          /<Workshop>|<Atölye>|ev-demo|Synthetic notice/i,
+        );
+      }
+    }
+  }
+  const landing = read("index.html");
+  for (const locale of locales)
+    assert.ok(landing.includes('href="' + base + "demo/" + locale + '/"'));
+  const files = readdirSync("dist", { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => (entry.parentPath + "/" + entry.name).replaceAll("\\", "/"))
+    .sort();
+  for (const path of files.filter((f) => f.endsWith(".html"))) {
+    const html = readFileSync(path, "utf8");
+    assert.doesNotMatch(
+      html,
+      /private-sentinel|javascript:|Synthetic notice|ev-demo/i,
+    );
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+      (m) => m[1],
+    );
+    assert.deepEqual(
+      scripts,
+      ["init", "controls"].map((name) =>
+        readFileSync("src/ui/" + name + ".js", "utf8"),
+      ),
+    );
+    assert.doesNotMatch(
+      html.replace(/<script>[\s\S]*?<\/script>/g, ""),
+      /<script\b|\son[a-z]+=|@import|srcset=|<iframe|<object/i,
+    );
+    for (const [, font] of html.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
+      assert.ok(
+        ["latin", "latin-ext"].some(
+          (n) => font === base + "assets/" + n + ".woff2",
+        ),
+        font,
+      );
+    }
+    for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (url === "#main" || url === "https://example.org/news/robot") continue;
+      assert.ok(url?.startsWith(base), url);
+      assert.ok(
+        files.includes(
+          "dist/" +
+            url!.slice(base.length) +
+            (url!.endsWith("/") ? "index.html" : ""),
+        ),
+        url,
+      );
+    }
+  }
+  return files.map((file) => [file, readFileSync(file)]);
+}
+for (const base of ["/libretunity/", "/"]) {
+  process.env["TZ"] = "Pacific/Honolulu";
+  const snapshot = build(base);
+  process.env["TZ"] = "Europe/Istanbul";
+  assert.deepEqual(build(base), snapshot);
+}
+console.log(
+  "Root and subpath builds byte-identical per base across two time zones",
+);

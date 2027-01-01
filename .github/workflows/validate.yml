@@ -1,0 +1,37 @@
+name: Validate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify and select the pinned npm CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm pack --silent --ignore-scripts npm@11.21.3
+          test "$(openssl dgst -sha512 -binary npm-11.21.3.tgz | openssl base64 -A)" = "5Cf+jE+XctbhH/zjOOqXC+ity7eec/Tkk4Ql38tf6w+1htp2wYPHmE4c1R1Es3DY227Ac14+SLrlYJwkBicbTg=="
+          tar -xzf npm-11.21.3.tgz
+          mkdir npm-bin
+          ln -s "$PWD/package/bin/npm-cli.js" npm-bin/npm
+          echo "$PWD/npm-bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm ls --all
+      - run: npm run verify
+        env:
+          npm_config_offline: "true"
+      - name: Report all severities and block critical findings
+        run: npm audit --audit-level=critical
+      - name: Check publication eligibility on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run audit:release

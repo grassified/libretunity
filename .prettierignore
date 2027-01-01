@@ -1,0 +1,9 @@
+schemas/
+package-lock.json
+planning/
+libretunity-master-prompt-en.md
+.tools/
+docs/internal/
+docs/licenses/
+dist/
+.astro/

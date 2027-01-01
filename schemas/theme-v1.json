@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/proposed/theme-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-z][a-z0-9.-]{1,63}$"},
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tr": {"type": "string", "minLength": 1, "maxLength": 256},
+        "en": {"type": "string", "minLength": 1, "maxLength": 256}
+      },
+      "required": ["tr", "en"]
+    },
+    "light": {"$ref": "#/$defs/palette"},
+    "dark": {"$ref": "#/$defs/palette"},
+    "amoled": {"$ref": "#/$defs/palette"},
+    "font": {"enum": ["system", "sans", "serif"]},
+    "radius": {"type": "integer", "minimum": 0, "maximum": 16},
+    "logo": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^assets/[a-z0-9-]+[.](png|webp|svg)$"},
+    "alt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tr": {"type": "string", "minLength": 1, "maxLength": 256},
+        "en": {"type": "string", "minLength": 1, "maxLength": 256}
+      },
+      "required": ["tr", "en"]
+    }
+  },
+  "required": ["version", "id", "name", "light", "dark", "font", "radius"],
+  "$defs": {
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^#[a-fA-F0-9]{6}$"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^#[a-fA-F0-9]{6}$"},
+        "accent": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^#[a-fA-F0-9]{6}$"},
+        "focus": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^#[a-fA-F0-9]{6}$"}
+      },
+      "required": ["surface", "text", "accent", "focus"]
+    }
+  }
+}

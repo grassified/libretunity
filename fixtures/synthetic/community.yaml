@@ -1,0 +1,9 @@
+version: 1
+id: demo-club
+name: { tr: Örnek Topluluk, en: Example Community }
+type: association
+locales: [tr, en]
+theme: ink
+geography: { country: TR, areas: [tr.16] }
+filter: { categories: [robotics, training], sources: [demo-source] }
+preferences: { education: [high-school], freeOnly: true }

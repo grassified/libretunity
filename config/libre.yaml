@@ -1,0 +1,10 @@
+version: 1
+id: libre
+name: { tr: Libretunity, en: Libretunity }
+light:
+  { surface: "#fffef9", text: "#112549", accent: "#174be2", focus: "#a63300" }
+dark:
+  { surface: "#101d36", text: "#f5f8ff", accent: "#96bdff", focus: "#ffad76" }
+font: sans
+logo: assets/voice-nav-light.svg
+radius: 14

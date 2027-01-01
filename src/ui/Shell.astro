@@ -1,0 +1,166 @@
+---
+import type { Locale } from "../domain/contracts.ts";
+import { localText } from "../io/local.ts";
+import { messages } from "./messages.ts";
+import { appearance } from "./theme.ts";
+import Icon from "./Icon.astro";
+import "./catalog.css";
+import init from "./init.js?raw";
+import controls from "./controls.js?raw";
+interface Props {
+  locale: Locale;
+  title: string;
+  id?: string | undefined;
+  entry?: boolean;
+}
+const { locale, title, id, entry } = Astro.props;
+const m = messages[locale];
+const base = import.meta.env.BASE_URL;
+const other = locale === "tr" ? "en" : "tr";
+const home = base + "demo/" + locale + "/";
+const theme = appearance(localText("config/libre.yaml"));
+const name = theme.custom ? theme.name[locale] : "Libretunity";
+---
+
+<!doctype html>
+<html lang={locale} style={theme.vars} class:list={{ community: theme.custom }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    {theme.localFont && (
+      <link
+        rel="preload"
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+        href={base + "assets/latin.woff2"}
+      />
+    )}
+    {theme.localFont && locale === "tr" && (
+      <link
+        rel="preload"
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+        href={base + "assets/latin-ext.woff2"}
+      />
+    )}
+    <title>{title} · Libretunity</title>
+    <link rel="icon" type="image/svg+xml" href={base + theme.icon} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      media="(prefers-color-scheme: dark)"
+      href={base + theme.darkIcon}
+    />
+    <script is:inline set:html={init}></script>
+    {theme.localFont && (
+      <style
+        is:inline
+        set:html={["latin", "latin-ext"]
+          .map(
+            (file, i) =>
+              `@font-face{font-family:Bricolage;font-style:normal;font-weight:200 800;font-display:swap;src:url('${base}assets/${file}.woff2') format('woff2');${i ? "unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF,U+20BA;" : ""}}`,
+          )
+          .join("")}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {m.skip}
+      {entry && <span lang="en">{messages.en.skip}</span>}
+    </a>
+    <header>
+      <nav class="wrap" aria-label={m.nav}>
+        <a class="brand" href={entry ? base : home}>
+          <img
+            class="day"
+            width="42"
+            height="42"
+            src={base + theme.logo}
+            alt=""
+          />
+          <img
+            class="night"
+            width="42"
+            height="42"
+            src={base + theme.night}
+            alt=""
+          />
+          {name}
+        </a>
+        {!entry && (
+          <>
+            <a
+              class="discover"
+              href={home}
+              aria-current={id ? "location" : "page"}
+            >
+              {m.explore}
+            </a>
+            <button class="guide" popovertarget="guide">
+              {m.guide}
+            </button>
+            <section id="guide" popover="auto" aria-labelledby="guide-title">
+              <button class="close" aria-label={m.clear} popovertarget="guide">
+                <Icon name="close" />
+              </button>
+              <h2 id="guide-title">{m.guide}</h2>
+              <p>{m.help}</p>
+            </section>
+          </>
+        )}
+        <div class="actions">
+          {!entry && (
+            <a
+              class="language"
+              lang={other}
+              hreflang={other}
+              href={base + "demo/" + other + "/" + (id ? id + "/" : "")}
+            >
+              <Icon name="globe" />
+              {other === "tr" ? "Türkçe" : "English"}
+            </a>
+          )}
+          <div
+            role="radiogroup"
+            aria-label={entry ? "Görünüm / Appearance" : m.appearance}
+            class="modes js"
+          >
+            {(["light", "system", "dark"] as const).map((mode) => {
+              const label = entry
+                ? messages.tr[mode] + " / " + messages.en[mode]
+                : m[mode];
+              return (
+                <label title={label}>
+                  <input
+                    type="radio"
+                    name="appearance"
+                    value={mode}
+                    aria-label={label}
+                  />
+                  <Icon name={mode} />
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="wrap">
+      <slot />
+    </main>
+    {!entry && (
+      <footer class="wrap">
+        <span>{theme.custom ? m.credit + " · " : ""}Libretunity</span>
+        <a href={base + "demo/catalog-v1.json"}>
+          {m.catalog}
+          <Icon name="document" />
+        </a>
+      </footer>
+    )}
+    <script is:inline set:html={controls}></script>
+  </body>
+</html>

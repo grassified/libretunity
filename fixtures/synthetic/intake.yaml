@@ -1,0 +1,5 @@
+version: 1
+locale: tr
+url: https://example.org/news/robot
+text: "Örnek Robotik Atölyesi. Son başvuru: 01.02.2027."
+publicPermission: false
