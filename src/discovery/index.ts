@@ -1,6 +1,6 @@
-import type { Locale } from "../domain/contracts.ts";
-import type { Item } from "../publishing/demo.ts";
-export function index(items: readonly Item[], locale: Locale) {
+import type { Discover, Locale } from "../domain/contracts.ts";
+type Sortable = Pick<Discover["items"][number], "day" | "id" | "title">;
+export function index<T extends Sortable>(items: readonly T[], locale: Locale) {
   return items.toSorted(
     (a, b) =>
       a.day.localeCompare(b.day) ||

@@ -1,0 +1,18 @@
+# Synthetic hand-authored contract fixture. No extraction or acquisition engine.
+version: 1
+id: 26cc48300dbd8781e48b90ff7d9eab0938ef0c50940b0f03e5923d438affd89e
+sourceId: demo-source
+sourceType: manual
+entryId: notice-c
+url: https://example.org/news/robot
+retrieved: "2026-12-29T09:45:00Z"
+published: "2026-12-28T12:00:00Z"
+locale: tr
+mediaType: text/plain
+text: Ücretsiz. Lise öğrencileri katılabilir. Üniversite öğrencileri katılamaz. Yaş yaklaşık 16. Başlangıç 2027-03-14T10:00:00+03:00.
+digest: 2e88fd9aa8761cf51a726b77e2daaec44629509363776c2d6214fa4550389bd3
+provenance: intentional
+assertions:
+  acquisition: false
+  publicPermission: true
+diagnostics: []

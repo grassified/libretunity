@@ -1,0 +1,6 @@
+# Fictional manual intake for the offline workshop exercise.
+version: 1
+locale: tr
+url: https://example.org/news/robot
+text: 🤖 Işık Çarkı Robotik Atölyesi / Light Wheel Robotics Workshop. Kurgusal Çığ Laboratuvarı. Robotik. 2027-02-14. Takım gerekmiyor. Planlandı. https://example.org/news/robot PRIVATE-SENTINEL
+publicPermission: true

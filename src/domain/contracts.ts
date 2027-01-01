@@ -1,3 +1,4 @@
+import type { Capture, Draft, Discover } from "./workflow.ts";
 import { localText } from "../io/local.ts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import formats from "ajv-formats";
@@ -5,18 +6,7 @@ import { isAlias, isCollection, isScalar, parseDocument, visit } from "yaml";
 
 export const locales = ["tr", "en"] as const;
 export type Locale = (typeof locales)[number];
-export type Capture = {
-  sourceId: string;
-  url: string;
-  retrieved: string;
-  text: string;
-};
-export type Draft = {
-  capture: Capture;
-  claims: readonly { field: string; value: string; locator: string }[];
-};
-export type Acquire = (fixture: string) => readonly Capture[];
-export type Extract = (input: Capture) => Draft;
+export type * from "./workflow.ts";
 export type MatchResult = {
   outcome: "eligible" | "ineligible" | "verify" | "outside-preferences";
   reasons: readonly string[];
@@ -26,6 +16,9 @@ type Palette = Record<"surface" | "text" | "accent" | "focus", string>;
 type Copy = { locale: string; title: string };
 // Narrow read views. The JSON schemas are authoritative for the full records.
 interface Records {
+  capture: Capture;
+  draft: Draft;
+  discover: Discover;
   source: {
     id: string;
     name: string;
@@ -91,6 +84,9 @@ export const kinds = [
   "intake",
   "theme",
   "opportunity",
+  "capture",
+  "draft",
+  "discover",
 ] as const;
 const validators = new Map(
   kinds.map((kind) => [
@@ -102,7 +98,8 @@ export function parse<K extends keyof Records>(
   kind: K,
   text: string,
 ): Records[K] {
-  if (Buffer.byteLength(text) > 65536) throw Error("YAML too large");
+  if (typeof text !== "string" || Buffer.byteLength(text) > 65536)
+    throw Error("YAML too large");
   const doc = parseDocument(text, {
     schema: "core",
     version: "1.2",
@@ -154,7 +151,12 @@ function checkFields(value: unknown): void {
       checkFields(v);
       continue;
     }
-    if (["url", "official", "registration", "terms"].includes(key)) {
+    if (
+      ["url", "official", "registration", "terms"].includes(key) ||
+      (key === "value" &&
+        "field" in value &&
+        (value.field === "/official" || value.field === "/registration"))
+    ) {
       const host = v.slice(8).split("/")[0] ?? "";
       if (
         !URL.canParse(v) ||
@@ -178,7 +180,7 @@ function checkFields(value: unknown): void {
       }
     }
     if (
-      ["at", "retrieved", "checkedAt"].includes(key) ||
+      ["at", "retrieved", "checkedAt", "published"].includes(key) ||
       (key === "value" && "precision" in value && value.precision === "instant")
     ) {
       if (

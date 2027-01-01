@@ -9,4 +9,4 @@
 | Look up a rule  | [Data contracts](reference/contracts.md) · [Toolchain and risks](reference/toolchain.md) · [Design system](reference/design.md)                     |
 | Understand why  | [Data flow](../architecture.md) · [Architecture decisions and docs experiment](explanation/decisions.md)                                            |
 
-W0-C.4 is a local demonstration only. Planned behavior grants no permission and describes no working feature.
+W1.0 is a local demonstration only. Planned behavior grants no permission and describes no working feature.

@@ -9,4 +9,4 @@
 | Kuralı bul      | [Veri sözleşmeleri](reference/contracts.md) · [Araçlar ve riskler](reference/toolchain.md) · [Tasarım sistemi](reference/design.md)                |
 | Nedenini anla   | [Veri akışı](../architecture.md) · [Mimari kararlar ve belgeleme deneyi](explanation/decisions.md)                                                 |
 
-W0-C.4 yalnızca yerel örnektir. Gelecek davranışları izin veya çalışan özellik sayma.
+W1.0 yalnızca yerel örnektir. Gelecek davranışları izin veya çalışan özellik sayma.
