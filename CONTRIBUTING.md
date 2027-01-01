@@ -25,6 +25,12 @@ git diff --check
 
 Ret durumunda hedef dalı, CI kayıtlarını ve açık görüşmeleri denetle. Görev dalını düzelt ve yeniden inceleme iste. Yazma erişimin yoksa çatal ve PR kullan.
 
+### İsteğe bağlı CodeRabbit incelemesi
+
+Depoda ücretsiz erişim etkinse taslak aşamasını geçmiş bir PR’a bir kez `@coderabbitai review` yazarak özet ve öneri isteyebilirsin. [Ücretsiz kota](https://docs.coderabbit.ai/management/plans) sınırlıdır. Ücretli kullanıma geçme. PR’a veya bota kimlik bilgisi, öğrenci verisi, özel başvuru ya da kamuya açık olmayan inceleme kanıtı gönderme.
+
+Bot bağlamı gözden kaçırabilir. Bulguları kod ve kurgusal bir testle doğrula. Yalnızca gerekçeli düzeltmeleri uygula. Bot yanıt vermezse bekleme. Her durumda insan incelemesi yap, `npm run verify` çalıştır ve ana dal kurallarını izle. Bot onayı gerekmez.
+
 ## English
 
 ### First contribution
@@ -49,3 +55,9 @@ Under the [main branch rules](https://github.com/grassified/libretunity/rules), 
 The review rule requires one approval. New reviewable commits dismiss stale approvals. GitHub applies the exception to the account performing the merge. The founder can merge their own PR without another person’s approval. The same exception technically applies when the founder merges someone else’s PR. Project policy requires the founder to review contributors’ changes before merging. The exception never waives integrity checks.
 
 On rejection check the target branch, CI logs and outstanding reviews. Fix your task branch and request fresh review. Without write access use a fork and PR.
+
+### Optional CodeRabbit review
+
+If free access is enabled here, comment `@coderabbitai review` once on a ready PR to request a summary and suggestions. [Free quotas](https://docs.coderabbit.ai/management/plans) are limited. Do not switch to paid usage. Keep credentials, student data, private submissions and non-public review evidence out of PRs and bot conversations.
+
+The bot can miss context. Check findings against the code and a synthetic test. Apply only justified fixes. If the bot is unavailable, continue without waiting. Always review the changes yourself, run `npm run verify` and follow the main branch rules. No bot approval is required.

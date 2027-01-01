@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: Prioritize concrete defects and missing regression tests. Explain impact briefly. Skip cosmetic preferences.
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: false
+    drafts: false
+    auto_incremental_review: false
+  auto_approvals:
+    enabled: false
+  commit_status: false
+  high_level_summary_in_walkthrough: true
+  high_level_summary_instructions: Summarize behavior changes, risks and test gaps in three short bullets.
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  suggested_labels: false
+  suggested_reviewers: false
+  auto_assign_reviewers: false
+  path_instructions:
+    - path: "{schemas,src/domain,fixtures/synthetic}/**/*"
+      instructions: >-
+        Check version compatibility, stable IDs and validation across types, schemas and fixtures.
+        Distinguish missing, false, conflicting and inapplicable values. Reject unsupported inference.
+    - path: "src/{domain,io}/**/*"
+      instructions: >-
+        Check source permissions, untrusted URLs, DNS and redirect SSRF, parsing limits and exact
+        Unicode scalar evidence spans. Preserve duplicates as reversible links and surface conflicts.
+    - path: "{src/verification,src/publishing,src/io,scripts}/**/*"
+      instructions: >-
+        Reject forged, stale or replayed approvals. Require editorial authority for the exact YAML
+        revision and allowlist public fields. Check private data leaks, unsafe paths, destructive
+        writes and recovery of the last valid output after build failure.
+    - path: "src/{pages,ui,discovery}/**/*"
+      instructions: >-
+        Check TR/EN parity, unknown facts, WCAG 2.2 AA, keyboard and mobile behavior, both Clear Voice
+        themes and script-free access. Flag unnecessary JavaScript or third-party requests.
+    - path: "{.github/workflows/**,package*.json,**/*.md}"
+      instructions: >-
+        Check minimal Actions permissions, untrusted PR isolation and dependency and action pins.
+        Flag recurring costs, vendor lock-in, unsupported claims, needless abstractions and scope creep.
+verify:
+  auto_verify:
+    enabled: false
+issue_enrichment:
+  auto_enrich:
+    enabled: false
